@@ -11,9 +11,16 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 2. Mobile navigation drawer toggle
+  // 2. Mobile navigation drawer toggle + Escape key accessibility
   const mobileMenuBtn = document.getElementById("mobile-menu-btn");
   const mobileMenu = document.getElementById("mobile-menu");
+
+  const closeMobileMenu = () => {
+    if (mobileMenu && mobileMenuBtn) {
+      mobileMenu.classList.add("hidden");
+      mobileMenuBtn.setAttribute("aria-expanded", "false");
+    }
+  };
 
   if (mobileMenuBtn && mobileMenu) {
     mobileMenuBtn.addEventListener("click", () => {
@@ -23,10 +30,14 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     document.querySelectorAll(".mobile-nav-link").forEach((link) => {
-      link.addEventListener("click", () => {
-        mobileMenu.classList.add("hidden");
-        mobileMenuBtn.setAttribute("aria-expanded", "false");
-      });
+      link.addEventListener("click", closeMobileMenu);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !mobileMenu.classList.contains("hidden")) {
+        closeMobileMenu();
+        mobileMenuBtn.focus();
+      }
     });
   }
 
@@ -72,13 +83,15 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
+      const encodedSubject = encodeURIComponent(`[Portfolio] ${subjectVal} — ${nameVal}`);
+      const encodedBody = encodeURIComponent(`From: ${nameVal}\n\n${messageVal}`);
+      const mailtoUrl = `mailto:${PUBLIC_EMAIL}?subject=${encodedSubject}&body=${encodedBody}`;
+
       formFeedback.textContent = getNestedValue(dict, "contact.successMsg");
       formFeedback.className = "text-xs font-medium text-emerald-600";
       formFeedback.classList.remove("hidden");
 
-      const encodedSubject = encodeURIComponent(`[Portfolio] ${subjectVal} — ${nameVal}`);
-      const encodedBody = encodeURIComponent(`From: ${nameVal}\n\n${messageVal}`);
-      window.location.href = `mailto:${PUBLIC_EMAIL}?subject=${encodedSubject}&body=${encodedBody}`;
+      window.location.href = mailtoUrl.slice(0, 1900);
     });
   }
 });
