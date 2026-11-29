@@ -1,7 +1,7 @@
 # AGENTS.md — AI Coding & Repository Instructions
 
 ## 1. Project Scope & Goal
-Build a clean, fast, responsive personal academic & engineering portfolio website for **Nurislam Syrgabayev** (CS Student at KBTU, Codeforces Master, ICPC Finalist).
+Build a clean, fast, responsive personal academic & engineering portfolio website for **Nurislam Syrgabayev** (CS Student at KBTU, Codeforces Master, ICPC Semifinalist).
 - **Target Hosting:** InfinityFree free static hosting (`htdocs/` folder) over HTTPS.
 - **Tech Stack:** Pure static HTML5, Tailwind CSS (via CDN), and modular Vanilla JavaScript (`i18n.js`, `main.js`). No Node.js build step required for deployment.
 - **Design Inspiration:** Minimalist, content-first academic/engineering aesthetic inspired by Andrej Karpathy (chronological timeline), Mihail Eric (concise identity), and Lex Fridman (clean topic grouping).
