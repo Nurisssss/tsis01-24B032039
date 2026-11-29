@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nurislam Syrgabayev — CS Student at KBTU &amp; Codeforces Master</title>
+  <meta
+    name="description"
+    content="Personal academic and software engineering portfolio of Nurislam Syrgabayev — Computer Science student at KBTU, Codeforces Master (2179), and ICPC Finalist."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="css/custom.css" />
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-indigo-100 selection:text-indigo-900">
+  <!-- Skip to main content for keyboard accessibility -->
+  <a
+    href="#main-content"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-indigo-600 focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
+    data-i18n="a11y.skip"
+  >
+    Skip to main content
+  </a>
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <a
+        href="#top"
+        class="font-mono text-base font-semibold tracking-tight text-slate-900 hover:text-indigo-600 transition-colors"
+      >
+        NS<span class="text-indigo-600">.</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="#about" class="hover:text-slate-950 transition-colors" data-i18n="nav.about">About</a>
+        <a href="#education" class="hover:text-slate-950 transition-colors" data-i18n="nav.education">Education</a>
+        <a href="#achievements" class="hover:text-slate-950 transition-colors" data-i18n="nav.achievements">Achievements</a>
+        <a href="#courses" class="hover:text-slate-950 transition-colors" data-i18n="nav.courses">Courses</a>
+        <a href="#projects" class="hover:text-slate-950 transition-colors" data-i18n="nav.projects">Projects</a>
+        <a href="#contact" class="hover:text-slate-950 transition-colors" data-i18n="nav.contact">Contact</a>
+      </nav>
+
+      <!-- Language Switcher + Mobile Toggle -->
+      <div class="flex items-center gap-2">
+        <div
+          role="group"
+          aria-label="Language selector"
+          class="inline-flex rounded-lg border border-slate-200 bg-slate-100/80 p-0.5 text-xs font-medium"
+        >
+          <button type="button" data-lang-btn="en" class="lang-btn rounded-md px-2 py-1 transition-all">EN</button>
+          <button type="button" data-lang-btn="kk" class="lang-btn rounded-md px-2 py-1 transition-all">ҚАЗ</button>
+          <button type="button" data-lang-btn="ru" class="lang-btn rounded-md px-2 py-1 transition-all">РУС</button>
+          <button type="button" data-lang-btn="tr" class="lang-btn rounded-md px-2 py-1 transition-all">TR</button>
+        </div>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Toggle navigation menu"
+          class="inline-flex items-center justify-center rounded-lg border border-slate-200 p-2 text-slate-600 hover:bg-slate-100 hover:text-slate-900 md:hidden"
+        >
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav
+      id="mobile-menu"
+      aria-label="Mobile Navigation"
+      class="hidden border-t border-slate-200 bg-white px-4 py-3 md:hidden"
+    >
+      <div class="flex flex-col space-y-2.5 text-sm font-medium text-slate-700">
+        <a href="#about" class="mobile-nav-link rounded-md px-2 py-1.5 hover:bg-slate-100" data-i18n="nav.about">About</a>
+        <a href="#education" class="mobile-nav-link rounded-md px-2 py-1.5 hover:bg-slate-100" data-i18n="nav.education">Education</a>
+        <a href="#achievements" class="mobile-nav-link rounded-md px-2 py-1.5 hover:bg-slate-100" data-i18n="nav.achievements">Achievements</a>
+        <a href="#courses" class="mobile-nav-link rounded-md px-2 py-1.5 hover:bg-slate-100" data-i18n="nav.courses">Courses</a>
+        <a href="#projects" class="mobile-nav-link rounded-md px-2 py-1.5 hover:bg-slate-100" data-i18n="nav.projects">Projects</a>
+        <a href="#contact" class="mobile-nav-link rounded-md px-2 py-1.5 hover:bg-slate-100" data-i18n="nav.contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14 space-y-16">
+    <!-- Hero Section -->
+    <section id="top" class="fade-in space-y-5">
+      <div class="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50/70 px-3 py-1 text-xs font-medium text-indigo-700">
+        <span class="h-1.5 w-1.5 rounded-full bg-indigo-600"></span>
+        <span data-i18n="hero.badge">Almaty, Kazakhstan · Open to SWE Internships</span>
+      </div>
+
+      <div class="space-y-3">
+        <h1 class="text-3xl font-bold tracking-tight text-slate-950 sm:text-5xl" data-i18n="hero.name">
+          Nurislam Syrgabayev
+        </h1>
+        <p class="text-base font-medium text-indigo-600 sm:text-lg" data-i18n="hero.tagline">
+          CS Student at KBTU | Codeforces Master &amp; ICPC Finalist | Algorithms &amp; Software Engineering
+        </p>
+        <p class="max-w-3xl text-base leading-relaxed text-slate-600" data-i18n="hero.bio">
+          Third-year Computer Science student at Kazakh-British Technical University with a strong foundation in algorithms, data structures, and software engineering. Proven track record in international programming competitions, bringing persistence and structured problem-solving to real-world systems.
+        </p>
+      </div>
+
+      <!-- External Verified Profile Links -->
+      <div class="flex flex-wrap items-center gap-3 pt-1">
+        <a
+          href="https://github.com/Nurisssss"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800 transition-colors"
+        >
+          <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
+          </svg>
+          <span>GitHub</span>
+        </a>
+
+        <a
+          href="https://codeforces.com/profile/Nuris"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:border-slate-400 hover:bg-slate-50 transition-colors"
+        >
+          <span class="font-mono text-xs font-bold text-amber-600">CF</span>
+          <span data-i18n="hero.cfBtn">Codeforces (Master · 2179)</span>
+        </a>
+
+        <a
+          href="https://www.linkedin.com/in/nuriss/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:border-slate-400 hover:bg-slate-50 transition-colors"
+        >
+          <span>LinkedIn</span>
+        </a>
+
+        <a
+          href="#contact"
+          class="inline-flex items-center gap-2 rounded-lg border border-indigo-200 bg-indigo-50 px-4 py-2 text-sm font-medium text-indigo-700 hover:bg-indigo-100 transition-colors"
+          data-i18n="hero.contactBtn"
+        >
+          Get in Touch
+        </a>
+      </div>
+    </section>
+
+    <hr class="border-slate-200" />
+
+    <!-- About, Interests & Future Plans -->
+    <section id="about" class="scroll-mt-20 space-y-6">
+      <h2 class="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl" data-i18n="about.heading">
+        About, Interests &amp; Future Plans
+      </h2>
+
+      <div class="grid gap-6 md:grid-cols-2">
+        <article class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm space-y-3">
+          <h3 class="text-base font-semibold text-slate-900" data-i18n="about.futureTitle">
+            Career &amp; Academic Roadmap
+          </h3>
+          <p class="text-sm leading-relaxed text-slate-600" data-i18n="about.futureDesc">
+            Currently completing my Bachelor's degree in Computer Science / Information Technology at KBTU. My immediate focus is securing software engineering internships at world-class technology companies to apply algorithmic rigor at production scale, followed by pursuing a Master's degree in Europe.
+          </p>
+          <div class="pt-1 flex flex-wrap gap-2">
+            <span class="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-xs text-slate-700">C++</span>
+            <span class="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-xs text-slate-700">Python</span>
+            <span class="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-xs text-slate-700">Java</span>
+            <span class="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-xs text-slate-700">JavaScript</span>
+            <span class="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-xs text-slate-700">Angular</span>
+            <span class="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-xs text-slate-700">Django</span>
+            <span class="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-xs text-slate-700">Git</span>
+          </div>
+        </article>
+
+        <article class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm space-y-3">
+          <h3 class="text-base font-semibold text-slate-900" data-i18n="about.hobbiesTitle">
+            Mentorship &amp; Extracurriculars
+          </h3>
+          <ul class="space-y-2.5 text-sm text-slate-600">
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-600"></span>
+              <span data-i18n="about.hobby1">Mentorship: Helping younger students build problem-solving habits and prepare for programming olympiads.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-600"></span>
+              <span data-i18n="about.hobby2">Football: Regular team play and campus matches for endurance and teamwork.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-600"></span>
+              <span data-i18n="about.hobby3">Table Tennis: Fast-paced reaction training and friendly campus tournaments.</span>
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Education Timeline -->
+    <section id="education" class="scroll-mt-20 space-y-6">
+      <h2 class="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl" data-i18n="edu.heading">
+        Education
+      </h2>
+
+      <div class="relative border-l-2 border-slate-200 pl-6 space-y-8 ml-2">
+        <div class="relative">
+          <span class="absolute -left-[31px] top-1.5 h-3.5 w-3.5 rounded-full border-2 border-indigo-600 bg-white"></span>
+          <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-base font-semibold text-slate-900" data-i18n="edu.kbtuName">
+                Kazakh-British Technical University (KBTU)
+              </h3>
+              <span class="rounded-md bg-indigo-50 px-2.5 py-0.5 font-mono text-xs font-medium text-indigo-700" data-i18n="edu.kbtuYears">
+                2024 – Present
+              </span>
+            </div>
+            <p class="mt-1 text-sm font-medium text-slate-700" data-i18n="edu.kbtuDegree">
+              Bachelor of Science in Computer Science / Information Technology · Almaty, Kazakhstan
+            </p>
+            <p class="mt-2 text-sm text-slate-600" data-i18n="edu.kbtuDesc">
+              Focused on algorithms, software engineering, machine learning, and mathematical foundations while representing KBTU at ICPC Northern Eurasia Finals.
+            </p>
+          </div>
+        </div>
+
+        <div class="relative">
+          <span class="absolute -left-[31px] top-1.5 h-3.5 w-3.5 rounded-full border-2 border-slate-400 bg-white"></span>
+          <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-base font-semibold text-slate-900" data-i18n="edu.hsName">
+                Qyzylorda Bilim-Innovation Lyceum
+              </h3>
+              <span class="rounded-md bg-slate-100 px-2.5 py-0.5 font-mono text-xs font-medium text-slate-600" data-i18n="edu.hsYears">
+                High School
+              </span>
+            </div>
+            <p class="mt-1 text-sm text-slate-600" data-i18n="edu.hsDesc">
+              Built a strong foundation in mathematics, informatics, and competitive programming, earning international medals at IZhO and the Eurasian Team Olympiad.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Competitive Programming & Achievements -->
+    <section id="achievements" class="scroll-mt-20 space-y-6">
+      <h2 class="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl" data-i18n="ach.heading">
+        Competitive Programming &amp; Achievements
+      </h2>
+
+      <div class="grid gap-4 sm:grid-cols-2">
+        <article class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-semibold text-slate-900">Codeforces</h3>
+            <span class="rounded-md bg-amber-50 px-2.5 py-0.5 font-mono text-xs font-semibold text-amber-700" data-i18n="ach.cfBadge">
+              Master · Max 2179
+            </span>
+          </div>
+          <p class="mt-2 text-sm text-slate-600" data-i18n="ach.cfDesc">
+            Achieved Master rank with a peak rating of 2179 through consistent performance in rated algorithmic rounds.
+          </p>
+        </article>
+
+        <article class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-semibold text-slate-900">ICPC Northern Eurasia Finals (2025)</h3>
+            <span class="rounded-md bg-indigo-50 px-2.5 py-0.5 font-mono text-xs font-semibold text-indigo-700" data-i18n="ach.icpc25Badge">
+              36th Place · 1st Degree
+            </span>
+          </div>
+          <p class="mt-2 text-sm text-slate-600" data-i18n="ach.icpc25Desc">
+            Awarded 1st Degree Diploma; finished just 40 penalty minutes away from World Finals qualification through the regional final.
+          </p>
+        </article>
+
+        <article class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-semibold text-slate-900">ICPC Northern Eurasia Finals (2024)</h3>
+            <span class="rounded-md bg-slate-100 px-2.5 py-0.5 font-mono text-xs font-semibold text-slate-700" data-i18n="ach.icpc24Badge">
+              61st Place · 3rd Degree
+            </span>
+          </div>
+          <p class="mt-2 text-sm text-slate-600" data-i18n="ach.icpc24Desc">
+            Earned 3rd Degree Diploma competing against top university teams across Northern Eurasia.
+          </p>
+        </article>
+
+        <article class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-semibold text-slate-900" data-i18n="ach.olympTitle">
+              International &amp; Team Olympiads
+            </h3>
+            <span class="rounded-md bg-emerald-50 px-2.5 py-0.5 font-mono text-xs font-semibold text-emerald-700" data-i18n="ach.olympBadge">
+              Gold, Silver &amp; Bronze
+            </span>
+          </div>
+          <ul class="mt-2 space-y-1 text-sm text-slate-600">
+            <li data-i18n="ach.izho">International Zhautykov Olympiad (IZhO): Silver Medal (2024), Bronze Medal (2023)</li>
+            <li data-i18n="ach.eurasian">Eurasian Team Olympiad in Informatics: Gold Medal &amp; Absolute 1st Place (2024), Silver Medal (2023)</li>
+            <li data-i18n="ach.vkoshp">VKOSHP (24th Iteration): 18th Place</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Completed KBTU Subjects -->
+    <section id="courses" class="scroll-mt-20 space-y-6">
+      <h2 class="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl" data-i18n="courses.heading">
+        Completed Subjects &amp; Learning Portfolio
+      </h2>
+
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <article class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+          <h3 class="text-sm font-semibold text-slate-900" data-i18n="courses.c1Title">AI-Powered Software Engineering</h3>
+          <p class="mt-1.5 text-xs leading-relaxed text-slate-600" data-i18n="courses.c1Desc">
+            Requirements engineering, UML modeling, traceability, automated testing, and disciplined AI-assisted development workflows.
+          </p>
+        </article>
+
+        <article class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+          <h3 class="text-sm font-semibold text-slate-900" data-i18n="courses.c2Title">Introduction to Machine Learning</h3>
+          <p class="mt-1.5 text-xs leading-relaxed text-slate-600" data-i18n="courses.c2Desc">
+            Supervised and unsupervised learning, feature engineering, model evaluation, and predictive modeling pipelines.
+          </p>
+        </article>
+
+        <article class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+          <h3 class="text-sm font-semibold text-slate-900" data-i18n="courses.c3Title">Linear Algebra</h3>
+          <p class="mt-1.5 text-xs leading-relaxed text-slate-600" data-i18n="courses.c3Desc">
+            Vector spaces, matrix decompositions, eigenvalues, and linear transformations foundational to graphics and machine learning.
+          </p>
+        </article>
+
+        <article class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+          <h3 class="text-sm font-semibold text-slate-900" data-i18n="courses.c4Title">Calculus 1 &amp; 2</h3>
+          <p class="mt-1.5 text-xs leading-relaxed text-slate-600" data-i18n="courses.c4Desc">
+            Single- and multivariable differentiation, integration, series convergence, and gradient optimization fundamentals.
+          </p>
+        </article>
+
+        <article class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+          <h3 class="text-sm font-semibold text-slate-900" data-i18n="courses.c5Title">Statistics</h3>
+          <p class="mt-1.5 text-xs leading-relaxed text-slate-600" data-i18n="courses.c5Desc">
+            Probability distributions, hypothesis testing, statistical inference, and quantitative data analysis.
+          </p>
+        </article>
+
+        <article class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+          <h3 class="text-sm font-semibold text-slate-900" data-i18n="courses.c6Title">Discrete Structures</h3>
+          <p class="mt-1.5 text-xs leading-relaxed text-slate-600" data-i18n="courses.c6Desc">
+            Graph theory, combinatorics, formal logic, recurrence relations, and proof techniques directly powering algorithm design.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Software Projects -->
+    <section id="projects" class="scroll-mt-20 space-y-6">
+      <h2 class="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl" data-i18n="projects.heading">
+        Projects &amp; Engineering Work
+      </h2>
+
+      <div class="grid gap-5 md:grid-cols-3">
+        <!-- Project 1 -->
+        <article class="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 shadow-sm hover:border-indigo-300 transition-colors">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs font-medium text-indigo-600">Python · SQLite</span>
+            </div>
+            <h3 class="text-base font-semibold text-slate-900">CRM-for-small-business</h3>
+            <p class="text-sm leading-relaxed text-slate-600" data-i18n="projects.p1Desc">
+              Zero-dependency retail &amp; loyalty CRM prototype built with the Python standard library and SQLite. Implemented role-based authentication, brute-force lockout, session expiry, and atomic ACID purchase transactions.
+            </p>
+          </div>
+          <div class="pt-5">
+            <a
+              href="https://github.com/Nurisssss/CRM-for-small-business"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 text-sm font-medium text-indigo-600 hover:text-indigo-800"
+            >
+              <span data-i18n="projects.viewRepo">View on GitHub</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 shadow-sm hover:border-indigo-300 transition-colors">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs font-medium text-indigo-600">Python · Machine Learning</span>
+            </div>
+            <h3 class="text-base font-semibold text-slate-900">codeforces-ml-predictor</h3>
+            <p class="text-sm leading-relaxed text-slate-600" data-i18n="projects.p2Desc">
+              Machine learning predictor that analyzes problem attributes and metadata to estimate Codeforces problem difficulty ratings.
+            </p>
+          </div>
+          <div class="pt-5">
+            <a
+              href="https://github.com/Nurisssss/codeforces-ml-predictor"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 text-sm font-medium text-indigo-600 hover:text-indigo-800"
+            >
+              <span data-i18n="projects.viewRepo">View on GitHub</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 shadow-sm hover:border-indigo-300 transition-colors">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs font-medium text-indigo-600">Python · Web Platform</span>
+            </div>
+            <h3 class="text-base font-semibold text-slate-900">room-checker</h3>
+            <p class="text-sm leading-relaxed text-slate-600" data-i18n="projects.p3Desc">
+              Room availability checker platform designed to track and display open rooms cleanly and reliably.
+            </p>
+          </div>
+          <div class="pt-5">
+            <a
+              href="https://github.com/Nurisssss/room-checker"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 text-sm font-medium text-indigo-600 hover:text-indigo-800"
+            >
+              <span data-i18n="projects.viewRepo">View on GitHub</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="scroll-mt-20 space-y-6">
+      <h2 class="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl" data-i18n="contact.heading">
+        Contact &amp; Outreach
+      </h2>
+
+      <div class="grid gap-6 md:grid-cols-5">
+        <div class="space-y-4 md:col-span-2">
+          <p class="text-sm leading-relaxed text-slate-600" data-i18n="contact.intro">
+            Feel free to reach out regarding software engineering internships, research collaborations, or competitive programming.
+          </p>
+
+          <div class="rounded-xl border border-slate-200 bg-white p-4 space-y-2">
+            <span class="block text-xs font-medium uppercase tracking-wider text-slate-400" data-i18n="contact.emailLabel">
+              Direct Email
+            </span>
+            <div class="flex items-center justify-between gap-2">
+              <a
+                href="mailto:nurislamsyrgabayev@gmail.com"
+                class="font-mono text-xs sm:text-sm font-medium text-indigo-600 hover:underline break-all"
+              >
+                nurislamsyrgabayev@gmail.com
+              </a>
+              <button
+                id="copy-email-btn"
+                type="button"
+                class="shrink-0 rounded-md border border-slate-200 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100 transition-colors"
+                data-i18n="contact.copyBtn"
+              >
+                Copy
+              </button>
+            </div>
+            <p id="copy-feedback" class="hidden text-xs font-medium text-emerald-600" role="status"></p>
+          </div>
+        </div>
+
+        <form
+          id="contact-form"
+          novalidate
+          class="space-y-4 rounded-xl border border-slate-200 bg-white p-6 shadow-sm md:col-span-3"
+        >
+          <div>
+            <label for="sender-name" class="block text-xs font-medium text-slate-700" data-i18n="contact.nameLabel">
+              Your Name
+            </label>
+            <input
+              id="sender-name"
+              name="name"
+              type="text"
+              required
+              maxlength="100"
+              data-i18n-placeholder="contact.namePlaceholder"
+              placeholder="Jane Doe"
+              class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+            />
+          </div>
+
+          <div>
+            <label for="email-subject" class="block text-xs font-medium text-slate-700" data-i18n="contact.subjectLabel">
+              Subject
+            </label>
+            <input
+              id="email-subject"
+              name="subject"
+              type="text"
+              required
+              maxlength="140"
+              data-i18n-placeholder="contact.subjectPlaceholder"
+              placeholder="SWE Internship Opportunity"
+              class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+            />
+          </div>
+
+          <div>
+            <label for="email-message" class="block text-xs font-medium text-slate-700" data-i18n="contact.messageLabel">
+              Message
+            </label>
+            <textarea
+              id="email-message"
+              name="message"
+              rows="3"
+              required
+              maxlength="1500"
+              data-i18n-placeholder="contact.messagePlaceholder"
+              placeholder="Hello Nurislam, I would like to connect regarding..."
+              class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+            ></textarea>
+          </div>
+
+          <p id="form-feedback" class="hidden text-xs font-medium" role="alert"></p>
+
+          <button
+            type="submit"
+            class="inline-flex items-center justify-center rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 transition-colors"
+            data-i18n="contact.submitBtn"
+          >
+            Compose Email
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer & Privacy Statement -->
+  <footer class="border-t border-slate-200 bg-white">
+    <div class="mx-auto flex max-w-5xl flex-col gap-3 px-4 py-8 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <p data-i18n="footer.copyright">
+        &copy; 2026 Nurislam Syrgabayev. Built with semantic HTML, Tailwind CSS &amp; Vanilla JS.
+      </p>
+      <p class="max-w-md sm:text-right" data-i18n="footer.privacy">
+        Privacy Notice: Only verified public academic and professional information is published. No sensitive personal identifiers, phone numbers, or grades are stored or collected.
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
