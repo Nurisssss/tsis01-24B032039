@@ -2,13 +2,13 @@
 
 Personal website built for **Software Engineering — Teacher-Supervised Individual Study #01 (TSIS #01)** at **Kazakh-British Technical University (KBTU)** using a traceable, AI-assisted software engineering workflow.
 
-- **Live HTTPS URL:** `https://<your-subdomain>.freedev.app` *(update once uploaded to InfinityFree)*
-- **Repository:** `https://github.com/Nurisssss/nurislam-portfolio`
+- **Live HTTPS URL:** https://nurislam.free.nf
+- **Repository:** `https://github.com/Nurisssss/personal-website`
 - **Supported Languages:** English (`EN`), Kazakh (`ҚАЗ`), Russian (`РУС`), Turkish (`TR`)
 
 ## Repository Structure
 ```text
-nurislam-portfolio/
+personal-website/
 ├── README.md                 # Project overview, setup, deployment & license info
 ├── AGENTS.md                 # AI coding agent instructions, privacy rules & acceptance criteria
 ├── docs/
@@ -29,7 +29,7 @@ nurislam-portfolio/
 No build step or package installation is required:
 1. Clone the repository:
    ```bash
-   git clone [https://github.com/Nurisssss/nurislam-portfolio.git](https://github.com/Nurisssss/nurislam-portfolio.git)
+   git clone [https://github.com/Nurisssss/personal-website.git](https://github.com/Nurisssss/personal-website.git)
    ```
 2. Open `src/index.html` directly in any modern browser (or via VS Code Live Server).
 
