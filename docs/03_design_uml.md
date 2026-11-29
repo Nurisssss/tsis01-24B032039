@@ -136,4 +136,69 @@ sequenceDiagram
     Visitor->>UI: Clicks Language Button ("ҚАЗ")
     UI->>I18N: setLanguage("kk")
     I18N->>Storage: setItem("preferred_lang", "kk")
-    I1
+    I18N->>UI: Re-render all text nodes in Kazakh (UTF-8)
+
+    Visitor->>UI: Submits Contact Form (Name, Subject, Message)
+    UI->>Main: handleContactSubmit(event)
+    Main->>Main: Validate non-empty & sanitize input
+    alt Validation Fails
+        Main->>UI: Display localized error message in active language
+    else Validation Succeeds
+        Main->>Visitor: Open pre-filled mailto:nurislamsyrgabayev@gmail.com
+    end
+```
+
+### 3.2 Component Diagram — Frontend & Hosting Architecture
+```mermaid
+flowchart TB
+    subgraph Client["Client Browser (Desktop / Mobile)"]
+        HTML["index.html\n(Semantic HTML5 + ARIA)"]
+        CSS["custom.css + Tailwind CDN\n(Responsive Grid & Animations)"]
+        I18N["i18n.js\n(EN / KK / RU / TR Dictionary)"]
+        MAIN["main.js\n(Nav, Mobile Drawer, Form Validation)"]
+        LS[("Browser localStorage\n(Language Preference)")]
+
+        HTML --> CSS
+        HTML --> I18N
+        HTML --> MAIN
+        I18N <--> LS
+        MAIN --> I18N
+    end
+
+    subgraph Hosting["InfinityFree Free Hosting (HTTPS)"]
+        HTDOCS["/htdocs Static Root"]
+    end
+
+    subgraph External["External Verified Endpoints"]
+        GH["GitHub (github.com/Nurisssss)"]
+        CF["Codeforces Profile"]
+        LI["LinkedIn Profile"]
+        MAIL["User Mail Client (mailto:)"]
+    end
+
+    HTDOCS -- "Serves Static Assets over TLS" --> Client
+    HTML -- "rel='noopener noreferrer'" --> GH
+    HTML -- "rel='noopener noreferrer'" --> CF
+    HTML -- "rel='noopener noreferrer'" --> LI
+    MAIN -- "Validated URI" --> MAIL
+```
+
+---
+
+## 4. Technical Architecture & Design Decisions
+
+### 4.1 Language-Switching & Storage Mechanism
+- Every translatable element in `index.html` is tagged with `data-i18n="section.key"` (or `data-i18n-placeholder` for form inputs).
+- `src/js/i18n.js` stores a structured dictionary object `TRANSLATIONS = { en: {...}, kk: {...}, ru: {...}, tr: {...} }`.
+- Switching languages updates `document.documentElement.lang`, `<title>`, `<meta name="description">`, and every tagged DOM node via `textContent` (preventing HTML injection) while saving the choice in `localStorage`.
+
+### 4.2 Key Design Decisions & Trade-Offs
+1. **Decision 1: Pure Static HTML/Tailwind/Vanilla JS vs. React/Next.js SPA**
+   - *Chosen:* Static HTML5 + Tailwind CSS (CDN) + Vanilla JS.
+   - *Trade-off:* Gives up component-level JSX templating, but eliminates Node.js build steps, avoids `node_modules` bloat, guarantees `< 100 KB` asset size, and deploys directly into InfinityFree's `/htdocs` folder with zero server compatibility issues.
+2. **Decision 2: Client-Side `mailto:` Composer vs. Third-Party Form Backend**
+   - *Chosen:* Client-side validated form that formats and triggers a `mailto:` intent alongside a one-click copy-email button.
+   - *Trade-off:* Requires the visitor to have an email client configured, but avoids exposing API keys in static frontend code, requires zero backend database on InfinityFree, and prevents third-party data harvesting of visitor messages.
+3. **Decision 3: Single-Page Section Navigation vs. Multi-Page HTML Files**
+   - *Chosen:* Single `index.html` with smooth anchor navigation and responsive sticky header.
+   - *Trade-off:* All sections load on initial request, but because the site is pure text and lightweight SVGs, initial load is nearly instantaneous and switching between English, Kazakh, Russian, and Turkish never triggers a network round-trip.
