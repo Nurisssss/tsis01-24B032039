@@ -1,57 +1,39 @@
-# 05. AI Workflow Log & Agentic Code Review
+# AI workflow and agentic review
 
-## 1. Tools & Models Used
-- **Primary AI Engineering Assistant:** Gemini (Planning, Requirements, UML, Code Generation, Multilingual Review & QA)
-- **Local IDE & Version Control:** Visual Studio Code + Git / GitHub (`https://github.com/Nurisssss/nurislam-portfolio`)
-- **Hosting Platform:** InfinityFree Free Static Hosting
+Tools used during the project:
 
----
+| Tool | Used for | Exchanges |
+| --- | --- | --- |
+| Gemini (gemini.google.com web chat) | planning, requirements, content, design, first implementation, first review, deployment debugging, check against the submission guide | `ai/exchange-01.md` … `ai/exchange-09.md` |
+| Claude Code (cloud session with repository access) | agentic review of the repository against the submission guide, template alignment, automated tests, debugging | `ai/exchange-10.md`, `ai/exchange-11.md` |
+| VS Code + Git / GitHub | editing, commits, publishing the repository | |
 
-## 2. Meaningful AI Exchanges (6 Traceable Iterations)
+Bolt.new was considered (free tokens) but not used: Gemini's output was pasted into VS Code instead, so the repository stayed organized from the first commit.
 
-### Exchange 1 — Requirements & Privacy Scoping (Planning)
-- **Date:** November 2026 | **Tool:** Gemini
-- **Prompt Summary:** Shared TSIS #01 PDF assignment brief and personal CV; requested structured planning first without jumping into code, explicitly asking what personal details were needed and excluding sensitive identifiers.
-- **Output Used:** Defined 8 Functional Requirements (`FR-01`–`FR-08`), 6 Non-Functional Requirements (`NFR-01`–`NFR-06`), 6 Given/When/Then User Stories, and stripped phone number and GPA from the public content inventory (`docs/01_requirements.md`, `docs/02_content_ethics.md`).
-- **Verification:** Cross-checked every data field against TSIS #01 privacy rules (Slide 10).
+## Context given to the agent
 
-### Exchange 2 — Repository Verification & Factual Grounding (Context Engineering)
-- **Date:** November 2026 | **Tool:** Gemini
-- **Prompt Summary:** Provided actual `README.md` contents for `CRM-for-small-business` and verified descriptions for `codeforces-ml-predictor` and `room-checker` so AI would not hallucinate frameworks.
-- **Output Used:** Replaced an initial AI assumption (Django) with the accurate stack (Python standard library + SQLite, role-based auth, and atomic ACID transactions in `app.py`).
-- **Verification:** Confirmed directly against the `README.md` of `github.com/Nurisssss/CRM-for-small-business`.
+Prompts were built from files, not from vague requests (context engineering):
 
-### Exchange 3 — Software Architecture & Editable UML Modeling (Design)
-- **Date:** November 2026 | **Tool:** Gemini
-- **Prompt Summary:** Requested a single-page static architecture tailored for InfinityFree `/htdocs`, desktop/mobile ASCII wireframes, and editable Mermaid sequence and component diagrams (`docs/03_design_uml.md`).
-- **Output Used:** Adopted the `index.html` + `i18n.js` (`localStorage` + `data-i18n`) architecture and documented three technical trade-offs.
-- **Verification:** Rendered Mermaid diagrams directly on GitHub to confirm valid syntax.
+- **To Gemini:** the TSIS #01 lesson slides (PDF), my CV (PDF; private parts excluded from the site), my answers about content, the real README of the CRM project, the generated `AGENTS.md`, `01_requirements.md`, `02_content_ethics.md` and `03_design_uml.md` as they were created, later the Submission Guide and the template ZIP.
+- **To Claude Code:** the whole repository (it can read and run every file), `AGENTS.md` (loaded automatically as project instructions), the lesson slides, the Submission Guide, the template ZIP and the full Gemini chat export. Constraints given: ask before committing anything that needs personal information, push in steps at least 5 minutes apart, keep commits under my name, do not invent tests, exchanges or checkpoints.
+- **Review request (Claude Code, exchange 10):** review the repository and the website against the submission guide, the template, the requirements, security, accessibility and maintainability; verify findings by running the site in a real browser.
 
-### Exchange 4 — Vibe-Coded Prototype Implementation (Coding)
-- **Date:** November 2026 | **Tool:** Gemini + VS Code
-- **Prompt Summary:** Provided `AGENTS.md`, requirements, and design specs to generate semantic HTML5 (`src/index.html`), custom CSS (`src/css/custom.css`), and modular JS (`src/js/i18n.js`, `src/js/main.js`).
-- **Output Used:** Generated complete responsive UI with sticky navigation, mobile drawer, timeline, project cards, and validated `mailto:` form.
-- **Verification:** Inspected locally in browser across desktop and mobile widths.
+## Review findings
 
-### Exchange 5 — Multilingual Translation Review (`EN`, `KK`, `RU`, `TR`) (Refinement)
-- **Date:** November 2026 | **Tool:** Gemini + Manual Native Review
-- **Prompt Summary:** Reviewed Kazakh, Russian, and Turkish translations for academic and competitive programming terminology (e.g., KBTU, Qyzylorda Bilim-Innovation Lyceum, ICPC diplomas, course names).
-- **Output Used:** Refined Kazakh and Russian phrasing in `src/js/i18n.js` to ensure natural academic tone and proper UTF-8 rendering.
-- **Verification:** Manually read every section in all four languages in the browser.
+Every finding below was checked by me: by reading the code, re-running `tests/site-check.mjs`, or computing the value. Suggestions the agents wrote about themselves without a real finding (for example Gemini's "initially considered innerHTML, corrected to textContent") are not counted.
 
-### Exchange 6 — Agentic Code Review & Quality Hardening (Review & Debugging)
-- **Date:** November 2026 | **Tool:** Gemini
-- **Prompt Summary:** Requested an automated code review of `src/` against `FR`/`NFR` requirements, security (XSS/link safety), accessibility (WCAG/keyboard), and maintainability.
-- **Output Used:** Applied `Escape`-key mobile drawer closing and `mailto:` URI length capping in `src/js/main.js`; documented test matrix in `docs/04_testing_qa.md`.
-- **Verification:** Tested keyboard navigation and form edge cases manually in browser.
+| ID | Suggestion | Decision | Reason | Evidence (commit, file, test) |
+| --- | --- | --- | --- | --- |
+| R-01 | Add the grader markers (`data-testid="lang-kk/ru/en"`, `menu`) and split the page into the 8 required `data-section` blocks; move plans and activities out of "About" and give privacy its own section (Gemini exchange 9, Claude exchange 10) | accepted | Required by the submission guide; without them the automated check cannot even click the language buttons | commit `26c85c6`; `src/index.html`; T-23 (FAIL before), T-24 (PASS) |
+| R-02 | Compare every translated string with English automatically; the Russian title "AI-Powered Software Engineering" was untranslated (Claude) | accepted | An untranslated string counts as an incomplete requirement; verified by reading the RU dictionary | `26c85c6`; `src/js/i18n.js`; T-02 → T-03 |
+| R-03 | Translate `aria-label`s (menu button, language group, navs) instead of hard-coding English (Claude) | accepted | Screen-reader users in KK/RU/TR heard English labels; `AGENTS.md` requires all labels in 4 languages | `26c85c6`; `data-i18n-aria-label` in `i18n.js`; T-01..T-04 |
+| R-04 | Gemini's accepted suggestion "cap the mailto URL length" was implemented as `mailtoUrl.slice(0, 1900)`; Claude pointed out that slicing an encoded URL can cut a `%D0%B0` escape | corrected | The idea (stay under URL limits) was right, the implementation broke links: I reproduced it, 171 of 215 Cyrillic message lengths gave an undecodable URL. Now the message is shortened before encoding | old: `4048493`; fix: `1b9ef8b`; `src/js/main.js` `buildMailtoUrl()`; T-15 (FAIL), T-16 (PASS) |
+| R-05 | Raise low-contrast text: "Direct Email" label (slate-400, 2.56:1) and success message (emerald-600, 3.77:1) (Claude) | accepted | Below WCAG AA 4.5:1 (NFR-03); ratios recomputed myself | `26c85c6`, `1b9ef8b`; T-21 → T-22 |
+| R-06 | Close the mobile menu with Escape and return focus to the menu button (Gemini, exchange 7) | accepted | Keyboard users could not leave the open menu easily (NFR-03) | `4048493`; `src/js/main.js`; T-13 |
+| R-07 | Replace the Tailwind Play CDN with a compiled, committed CSS file to remove the "should not be used in production" console warning and the third-party script (Claude) | rejected | It would add a build step every time a class changes, which `AGENTS.md` and design decision D-01 exclude; the warning is not an error (0 console errors, T-27). Kept as a documented limitation | `docs/03_design.md` D-01; `submission/04_Demo.txt` known limitations |
+| R-08 | Add a `<noscript>` notice and a JavaScript-generated footer year (Gemini, exchange 7) | rejected | The English content is already in the HTML, so the page works without JavaScript (T-28); a JS-generated year would not appear without JS either | T-28; `src/index.html` |
+| R-09 | Gemini's QA document listed TC-01..TC-11 as PASS (including Firefox/Safari "identical rendering") before any test was run; replace them with executed tests only (Claude) | corrected | Integrity rule: report only real tests. The table structure was kept, the results were replaced by a real automated run plus clearly marked pending manual tests | `ai/exchange-07.md`; commit `8a52ee9`; `docs/tests.csv`, `docs/04_testing.md` |
+| R-10 | Add a favicon so the host does not answer every visit with a 404 for `/favicon.ico` (Claude) | accepted | "No missing files" rule of the guide; zero cost | `26c85c6`; `src/favicon.svg`; T-27 |
+| R-11 | Show the inline navigation only from 1024 px because the Russian labels overflow at 768 px (Claude, found by its own test after restructuring) | accepted | NFR-01 forbids horizontal scrolling | `26c85c6`; T-11 → T-12 |
 
----
-
-## 3. Agentic Code Review Decisions
-| Type | Suggestion | Decision & Reasoning |
-|---|---|---|
-| **Accepted #1** | Add `Escape` key handler to close mobile navigation drawer and return focus to toggle button (`src/js/main.js`). | **Accepted:** Directly satisfies `NFR-03` keyboard accessibility standards. |
-| **Accepted #2** | Cap encoded `mailto:` URI length (`1900` chars) in `src/js/main.js`. | **Accepted:** Prevents silent truncation when users write long messages with multi-byte Cyrillic/Kazakh characters. |
-| **Accepted #3** | Enforce `rel="noopener noreferrer"` on all external `target="_blank"` links (`GitHub`, `Codeforces`, `LinkedIn`). | **Accepted:** Prevents reverse tabnabbing (`NFR-05`). |
-| **Corrected #1** | Use `innerHTML` to style bold keywords inside translated `i18n.js` paragraphs. | **Corrected:** Changed to strict `.textContent` rendering so translation strings can never execute injected HTML. |
-| **Rejected #1** | Add a JavaScript math CAPTCHA widget to the contact form. | **Rejected:** Since the site is static and opens the visitor's own local email client (`mailto:`) rather than posting to a server, a CAPTCHA adds UX friction without preventing server spam. |
+Summary: **7 accepted** (R-01, R-02, R-03, R-05, R-06, R-10, R-11), **2 corrected** (R-04, R-09), **2 rejected** (R-07, R-08).
