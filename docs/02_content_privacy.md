@@ -1,61 +1,80 @@
-# 02. Content Inventory, Privacy & Ethical Review
+# Content, privacy and ethics
 
-## 1. Personal Data Classification
-| Data Item | Value / Detail | Classification | Rationale |
-|---|---|---|---|
-| Full Name | Nurislam Syrgabayev | **Public** | Core professional identity |
-| University & Major | KBTU, BSc in Computer Science / IT (2024–Present) | **Public** | Required by project brief |
-| High School | Qyzylorda Bilim-Innovation Lyceum | **Public** | Required by project brief |
-| Competitive Programming | Codeforces Master (2179), ICPC NERC, IZhO, Eurasian Olympiad, VKOSHP | **Public** | Verifiable public competition results |
-| Completed Subjects | AI-Powered SWE, Intro to ML, Linear Algebra, Calculus 1&2, Statistics, Discrete Structures | **Public** | Course titles only (no grades) |
-| GitHub Repositories | `CRM-for-small-business`, `codeforces-ml-predictor`, `room-checker` | **Public** | Public open-source repositories |
-| Hobbies | Mentorship, Football, Table Tennis | **Public** | Non-sensitive personal interests |
-| Future Plans | Global SWE internships; Master's degree in Europe | **Public** | Professional career statement |
-| Email Address | `nurislamsyrgabayev@gmail.com` | **Public** | Explicitly approved by owner for career outreach |
-| Phone Number | Not published | **Omitted** | Excluded per TSIS #01 privacy rules against personal identifiers |
-| GPA / grades | Not published | **Omitted** | Excluded per TSIS #01 rules prohibiting publication of grades |
-| Home Address / ID | N/A | **Omitted** | Sensitive private identifier |
+All visible text is stored once per language in [`src/js/i18n.js`](../src/js/i18n.js) (keys `en`, `kk`, `ru`, `tr`). The tables below are the inventory of what is published and where each fact comes from.
 
----
+## Content inventory (kk, ru, en)
 
-## 2. Asset & External Component Ownership Inventory
-| Asset / Component | Source / Author | License / Ownership | Usage |
-|---|---|---|---|
-| Portfolio Text & Bio | Nurislam Syrgabayev | Original Author (CC BY 4.0 / MIT) | Website copy across EN, KK, RU, TR |
-| Custom Code (`HTML/CSS/JS`) | Nurislam Syrgabayev (AI-assisted) | MIT License | Application structure & logic |
-| Tailwind CSS (CDN) | Tailwind Labs | MIT License | Utility styling framework |
-| Inline SVG Icons | Lucide / Heroicons (open-source paths) | MIT / ISC License | Navigation, GitHub, LinkedIn, Codeforces icons |
-| Typography (`Inter`) | Rasmus Andersson / Google Fonts | SIL Open Font License (OFL) | Clean Cyrillic + Latin rendering |
+| Section (`data-section`) | Content item | Source of the fact | en | kk | ru | tr |
+| --- | --- | --- | --- | --- | --- | --- |
+| intro | Name, identity line, short bio | owner (CV, chat answers) | ✔ | ✔ | ✔ | ✔ |
+| intro | Links: GitHub `github.com/Nurisssss`, Codeforces `codeforces.com/profile/Nuris`, LinkedIn `linkedin.com/in/nuriss` | owner's public profiles | ✔ (labels) | ✔ | ✔ | ✔ |
+| education | KBTU, BSc Computer Science / IT, 2024–present, Almaty | owner (CV) | ✔ | ✔ | ✔ | ✔ |
+| education | Qyzylorda Bilim-Innovation Lyceum (previous high school) | owner (chat answer) | ✔ | ✔ | ✔ | ✔ |
+| subjects | AI-Powered Software Engineering, Introduction to Machine Learning, Linear Algebra, Calculus 1 & 2, Statistics, Discrete Structures, with one-line descriptions | owner (subject list); descriptions drafted by AI from the subject titles and reviewed by owner | ✔ | ✔ | ✔ | ✔ |
+| activities | Codeforces Master, max rating 2179 | public Codeforces profile, CV | ✔ | ✔ | ✔ | ✔ |
+| activities | ICPC Northern Eurasia Finals 2025 (36th place, 1st degree diploma) and 2024 (61st, 3rd degree) | owner (CV) | ✔ | ✔ | ✔ | ✔ |
+| activities | IZhO silver 2024 / bronze 2023; Eurasian Team Olympiad gold and 1st place 2024 / silver 2023; VKOSHP 18th place | owner (CV) | ✔ | ✔ | ✔ | ✔ |
+| activities | Mentorship, football, table tennis | owner (chat answer) | ✔ | ✔ | ✔ | ✔ |
+| projects | CRM-for-small-business, codeforces-ml-predictor, room-checker (descriptions, tech labels, links) | the repositories' README files given by the owner | ✔ | ✔ | ✔ | ✔ |
+| projects | Languages and tools: C++, Python, Java, JavaScript, Angular, Django, Git | owner (CV) | technology names are not translated | | | |
+| plans | SWE internships at international companies, then a Master's degree in Europe | owner (chat answer) | ✔ | ✔ | ✔ | ✔ |
+| contact | Public email, copy button, form labels, placeholders, validation and status messages | owner approved publishing the email | ✔ | ✔ | ✔ | ✔ |
+| privacy | Privacy statement | written for this site | ✔ | ✔ | ✔ | ✔ |
+| (all) | Page title, meta description, navigation, skip link, aria-labels | written for this site | ✔ | ✔ | ✔ | ✔ |
 
----
+Terminology is kept consistent across languages:
 
-## 3. Multilingual Content Matrix (Core Terminology Consistency)
-| Section / Element | English (`en`) | Kazakh (`kk`) | Russian (`ru`) | Turkish (`tr`) |
-|---|---|---|---|---|
-| Nav: About | About | Өзім туралы | Обо мне | Hakkımda |
-| Nav: Education | Education | Білім | Образование | Eğitim |
-| Nav: Achievements | Achievements | Жетістіктер | Достижения | Başarılar |
-| Nav: Courses | Courses | Пәндер | Дисциплины | Dersler |
-| Nav: Projects | Projects | Жобалар | Проекты | Projeler |
-| Nav: Future & Contact | Plans & Contact | Жоспарлар мен байланыс | Планы и контакт | Planlar ve İletişim |
-| KBTU | Kazakh-British Technical University (KBTU) | Қазақ-Британ Техникалық Университеті (ҚБТУ) | Казахстанско-Британский Технический Университет (КБТУ) | Kazak-İngiliz Teknik Üniversitesi (KBTÜ) |
-| High School | Qyzylorda Bilim-Innovation Lyceum | Қызылорда «Білім-Инновация» лицей-интернаты | Кызылординский лицей-интернат «Білім-Инновация» | Kızılorda Bilim-İnovasyon Lisesi |
+| Term | en | kk | ru | tr |
+| --- | --- | --- | --- | --- |
+| University | Kazakh-British Technical University (KBTU) | Қазақ-Британ Техникалық Университеті (ҚБТУ) | Казахстанско-Британский Технический Университет (КБТУ) | Kazak-İngiliz Teknik Üniversitesi (KBTÜ) |
+| High school | Qyzylorda Bilim-Innovation Lyceum | Қызылорда «Білім-Инновация» лицей-интернаты | Кызылординский лицей-интернат «Білім-Инновация» | Kızılorda Bilim-İnovasyon Lisesi |
+| Nav: Subjects | Subjects | Пәндер | Дисциплины | Dersler |
+| Nav: Achievements (activities) | Achievements | Жетістіктер | Достижения | Başarılar |
+| Nav: Plans | Plans | Жоспарлар | Планы | Planlar |
+| Nav: Contact | Contact | Байланыс | Контакт | İletişim |
+| Privacy | Privacy | Құпиялылық | Конфиденциальность | Gizlilik |
 
----
+**Photographs, icons, certificates, external items:** the site has no photographs and no certificates. Icons and external components (GitHub mark, menu icon, Tailwind CSS, Inter, JetBrains Mono) are listed with source, owner and license in [`LICENSES.md`](../LICENSES.md).
 
-## 4. Privacy & Ethical Risk Assessment
-1. **Oversharing Personal Information:**
-   - *Risk:* Copying a raw CV directly onto a public website exposes phone numbers and academic grades to scrapers.
-   - *Mitigation:* Phone number and GPA were stripped during content modeling; only a dedicated professional email and public profiles are published.
-2. **Copyright & Third-Party Attribution:**
-   - *Risk:* Uncredited icons, fonts, or CSS libraries can violate licensing terms.
-   - *Mitigation:* Only MIT/OFL-licensed assets (Tailwind CSS, Google Fonts `Inter`, inline MIT SVG icons) are used and documented in the repository `README.md`.
-3. **False or Exaggerated Claims:**
-   - *Risk:* AI tools often hallucinate internship titles or inflated project metrics.
-   - *Mitigation:* Every competition rank, rating (`2179`), course name, and repository link was verified directly against the owner's official CV and GitHub account.
-4. **Bias & Quality in AI-Generated Translations:**
-   - *Risk:* Machine translations into Kazakh or Turkish can produce unnatural phrasing or incorrect academic terminology.
-   - *Mitigation:* All four language dictionaries (`en`, `kk`, `ru`, `tr`) are manually reviewed for idiomatic accuracy and UTF-8 character integrity.
-5. **Account & Client-Side Security:**
-   - *Risk:* Static sites with contact forms can suffer from DOM XSS if user input is injected unsafely.
-   - *Mitigation:* No authentication wall is faked; all dynamic rendering uses `textContent` instead of `innerHTML` for user input, and external links enforce `rel="noopener noreferrer"`.
+## Public / private / omitted
+
+| Personal detail | Classification | Where | Reason |
+| --- | --- | --- | --- |
+| Full name | public | intro, title | professional identity |
+| University, major, years, city (Almaty) | public | education | required by the brief |
+| Previous high school | public | education | required by the brief |
+| Subject names | public | subjects | required; titles only |
+| Competition results, Codeforces rating | public | activities | publicly verifiable results |
+| Hobbies (mentorship, football, table tennis) | public | activities | non-sensitive |
+| GitHub, Codeforces, LinkedIn profiles | public | intro | already public, professional |
+| Email address | public | contact | owner chose to publish it because he wants to keep using the site after the course |
+| Future plans | public | plans | professional statement |
+| Student ID | private | `README.md`, `submission.json` only (required by the course), not on the website | needed for grading, not for visitors |
+| Group | private | `submission.json` only | needed for grading |
+| CV file | private | not in the repository | contains phone and grades |
+| Phone number | omitted | nowhere (redacted from saved AI chats) | personal identifier, forbidden by the brief |
+| GPA and grades | omitted | nowhere (redacted from saved AI chats) | forbidden by the brief |
+| Home address, national ID, documents, photos | omitted | nowhere | sensitive, not needed |
+| InfinityFree login and password | omitted | nowhere (screenshots must not show them) | account security |
+
+## Permissions
+
+- No other person is named or pictured on the website, so no third-party permission was needed.
+- The CRM project is a team project. Teammates are not named on the website; the project card describes only the owner's own part. Team member names that appeared in the README pasted into the AI chat were redacted in `ai/`.
+- Third-party components are used under their licenses (see `LICENSES.md`); brand names are used only as text.
+
+## Risk assessment: oversharing, copyright, false claims, bias, account security
+
+| Risk | What could go wrong | Mitigation in this project |
+| --- | --- | --- |
+| Oversharing | The CV given to the AI contains the phone number and GPA; the AI repeated both in its answers | Both classified *omitted*; removed from all docs and commit history; redacted in every saved AI exchange; repository searched (test T-20) |
+| Copyright | Using icons, fonts or code without a license | Only MIT / OFL components, all listed in `LICENSES.md`; no photos or copied text |
+| False claims | AI invented a Django stack for the CRM, "campus matches" style details, and a vague "ICPC Finalist" title | Project texts rewritten from the real READMEs; every claim checked against the CV or public profile; corrections recorded in `05_ai_review.md` |
+| Bias in generated text | Machine-translated Kazakh/Turkish can sound unnatural or exaggerate (marketing tone) | Owner reviewed all languages; superlatives toned down; automated test flags strings left in English |
+| Account security | Hosting password visible in a screenshot shared with the AI | The AI flagged the visible password and advised regenerating it; no screenshot with credentials is stored in the repository; no credentials in the repository; GitHub and InfinityFree use separate passwords |
+
+## Contact method
+
+- A **public email address** with a copy button, and a form that only builds a `mailto:` link and opens the visitor's own email app. Nothing is sent to a server or third-party form service, so visitors' data is not collected.
+- Professional profiles (GitHub, Codeforces, LinkedIn) as alternative channels.
+- No phone number, messenger number or address is published.

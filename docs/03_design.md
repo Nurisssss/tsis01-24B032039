@@ -1,204 +1,127 @@
-# 03. Software Design & UML Models
+# Design
 
-## 1. Site Architecture & Sitemap
-The application follows a **Single-Page Sectioned Portfolio Architecture** (`index.html`) paired with client-side internationalization (`i18n.js`). This ensures instant navigation, zero page-reload flicker when switching between 4 languages (`EN`, `KK`, `RU`, `TR`), and seamless deployment on InfinityFree static hosting.
+## Sitemap and wireframes
+
+The site is **one page with eight sections**, a sticky header and a footer.
+
+| File | Content |
+| --- | --- |
+| [`diagrams/sitemap.mmd`](diagrams/sitemap.mmd) ([png](diagrams/sitemap.png)) | sitemap (Mermaid) |
+| [`diagrams/wireframe-desktop.md`](diagrams/wireframe-desktop.md) | low-fidelity desktop wireframe (≥ 1024 px) |
+| [`diagrams/wireframe-mobile.md`](diagrams/wireframe-mobile.md) | low-fidelity mobile wireframe (360–428 px), closed and open menu |
 
 ```text
-https://<subdomain>.freedev.app/ (index.html)
-├── Header & Sticky Navigation
-│   ├── Brand Logo / Home Anchor (#top)
-│   ├── Section Links (#about, #education, #achievements, #courses, #projects, #contact)
-│   └── Language Switcher [EN | ҚАЗ | РУС | TR] + Mobile Drawer Toggle
-├── Hero Section (#top)
-│   └── Name, Tagline, Concise Bio & Verified Profile Links (GitHub, Codeforces, LinkedIn)
-├── About & Future Plans (#about)
-│   └── Background Summary, Hobbies (Mentorship, Football, Table Tennis) & Career Roadmap
-├── Education Timeline (#education)
-│   ├── Kazakh-British Technical University (KBTU) — BSc CS/IT (2024–Present)
-│   └── Qyzylorda Bilim-Innovation Lyceum
-├── Competitive Programming & Honors (#achievements)
-│   └── Codeforces Master (2179), ICPC NERC Diplomas, IZhO, Eurasian Olympiad, VKOSHP
-├── Completed Subjects Portfolio (#courses)
-│   └── AI-Powered SWE, Intro to ML, Linear Algebra, Calculus 1&2, Statistics, Discrete Structures
-├── Software Engineering Projects (#projects)
-│   ├── CRM-for-small-business (Python Stdlib, SQLite, ACID Transactions & Auth)
-│   ├── codeforces-ml-predictor (Python, Machine Learning)
-│   └── room-checker (Python, Web Platform)
-├── Contact & Safe Outreach (#contact)
-│   └── Direct Email (nurislamsyrgabayev@gmail.com) + Client-Side Validated Mailto Composer
-└── Footer & Privacy Notice
-    └── Copyright, Third-Party Licenses & Privacy Statement
+https://nurislam.free.nf/  (index.html)
+├── header: logo · nav (Education, Subjects, Achievements, Projects, Plans, Contact) · EN | ҚАЗ | РУС | TR · menu button (< 1024 px)
+├── #top         data-section="intro"       name, identity line, bio, GitHub / Codeforces / LinkedIn
+├── #education   data-section="education"   KBTU (BSc CS / IT, 2024–present), Qyzylorda Bilim-Innovation Lyceum
+├── #subjects    data-section="subjects"    6 completed subjects
+├── #activities  data-section="activities"  Codeforces, ICPC NERC 2024/2025, olympiads, mentorship, football, table tennis
+├── #projects    data-section="projects"    tools + CRM-for-small-business, codeforces-ml-predictor, room-checker
+├── #plans       data-section="plans"       internships → Master's in Europe
+├── #contact     data-section="contact"     email + copy, mailto: composer
+├── #privacy     data-section="privacy"     what is (not) published or stored
+└── footer: copyright, link to #privacy
 ```
 
----
+The first wireframes (iteration 1) had an "About" block that mixed hobbies and plans and kept the privacy notice in the footer. In iteration 3 they were changed to match the eight section names required by the submission guide.
 
-## 2. Low-Fidelity Wireframes (Desktop & Mobile)
+## UML diagrams
 
-### Desktop Layout (`>= 1024px`)
-```text
-+----------------------------------------------------------------------------------+
-| [NS.]        About | Education | Achievements | Courses | Projects | [EN|ҚАЗ|РУС|TR] |
-+----------------------------------------------------------------------------------+
-|                                                                                  |
-|  Nurislam Syrgabayev                                                             |
-|  CS Student at KBTU | Codeforces Master & ICPC Finalist | Algorithms & SWE       |
-|  [Concise 3-line bio paragraph...]                                               |
-|  [ GitHub ]  [ Codeforces ]  [ LinkedIn ]  [ Email ]                             |
-|                                                                                  |
-+----------------------------------------------------------------------------------+
-|  ABOUT & FUTURE PLANS                        |  INTERESTS & HOBBIES              |
-|  - SWE Internships at global tech companies  |  - Mentorship                     |
-|  - Master's degree in Europe                 |  - Football & Table Tennis        |
-+----------------------------------------------------------------------------------+
-|  EDUCATION (Chronological Timeline)                                              |
-|  ● 2024–Present | KBTU — BSc in Computer Science / Information Technology          |
-|  ● Graduated    | Qyzylorda Bilim-Innovation Lyceum                              |
-+----------------------------------------------------------------------------------+
-|  COMPETITIVE PROGRAMMING & ACHIEVEMENTS                                          |
-|  +----------------------------------+  +----------------------------------+      |
-|  | Codeforces Master (Max: 2179)    |  | ICPC NERC 2025 (36th, 1st Dip.)  |      |
-|  +----------------------------------+  +----------------------------------+      |
-|  +----------------------------------+  +----------------------------------+      |
-|  | ICPC NERC 2024 (61st, 3rd Dip.)  |  | IZhO & Eurasian Olympiad Medals   |      |
-|  +----------------------------------+  +----------------------------------+      |
-+----------------------------------------------------------------------------------+
-|  COMPLETED SUBJECTS (2x3 Grid)                                                   |
-|  [AI-Powered SWE]   [Intro to ML]      [Linear Algebra]                          |
-|  [Calculus 1 & 2]   [Statistics]       [Discrete Structures]                     |
-+----------------------------------------------------------------------------------+
-|  PROJECTS (3-Column Cards)                                                       |
-|  +----------------------+  +----------------------+  +----------------------+    |
-|  | CRM-for-small-biz    |  | cf-ml-predictor      |  | room-checker         |    |
-|  | Python Stdlib/SQLite |  | Python / ML          |  | Python / Web         |    |
-|  | [View on GitHub ->]  |  | [View on GitHub ->]  |  | [View on GitHub ->]  |    |
-|  +----------------------+  +----------------------+  +----------------------+    |
-+----------------------------------------------------------------------------------+
-|  CONTACT & PRIVACY NOTICE                                                        |
-|  [Name Input] [Subject Input] [Message Textarea] -> [Compose Email]              |
-|  Privacy Statement: No sensitive identifiers, grades, or phone numbers stored.   |
-+----------------------------------------------------------------------------------+
-```
+Editable Mermaid sources (rendered PNGs next to them, GitHub also renders `.mmd` in Markdown):
 
-### Mobile Layout (`360px - 428px`)
-```text
-+-----------------------------------+
-| [NS.]            [EN v]  [= Menu] |
-+-----------------------------------+
-| Nurislam Syrgabayev               |
-| CS Student at KBTU | CF Master... |
-| [Concise bio...]                  |
-| [GitHub] [Codeforces] [LinkedIn]  |
-+-----------------------------------+
-| ABOUT & FUTURE PLANS              |
-| (Single-column stacked cards)     |
-+-----------------------------------+
-| EDUCATION                         |
-| ● KBTU (2024–Present)             |
-| ● Qyzylorda BIL                   |
-+-----------------------------------+
-| ACHIEVEMENTS (1-col stack)        |
-| [Codeforces Master 2179]          |
-| [ICPC NERC 2025 & 2024]           |
-| [IZhO / Eurasian / VKOSHP]        |
-+-----------------------------------+
-| COURSES (1-col stack)             |
-+-----------------------------------+
-| PROJECTS (1-col stack)            |
-+-----------------------------------+
-| CONTACT & PRIVACY                 |
-| [Full-width inputs & button]      |
-+-----------------------------------+
-```
+| Diagram | Source |
+| --- | --- |
+| Sequence diagram: load, language switch, contact | [`diagrams/sequence-language-contact.mmd`](diagrams/sequence-language-contact.mmd) |
+| Use-case diagram | [`diagrams/use-case.mmd`](diagrams/use-case.mmd) |
+| Component diagram | [`diagrams/component.mmd`](diagrams/component.mmd) |
 
----
-
-## 3. UML Models (Editable Mermaid Source)
-
-### 3.1 Sequence Diagram — Multilingual Switching & Contact Flow
 ```mermaid
 sequenceDiagram
     actor Visitor
-    participant UI as index.html (DOM)
-    participant I18N as i18n.js (Translation Engine)
+    participant UI as index.html
+    participant I18N as i18n.js
     participant Storage as localStorage
-    participant Main as main.js (Controller)
-
-    Visitor->>UI: Opens portfolio URL (HTTPS)
-    UI->>I18N: DOMContentLoaded -> initLanguage()
+    participant Main as main.js
+    Visitor->>UI: open page
+    Main->>I18N: setLanguage(getCurrentLanguage())
     I18N->>Storage: getItem("preferred_lang")
-    alt Saved language exists (en/kk/ru/tr)
-        Storage-->>I18N: Return saved lang code
-    else First visit
-        I18N-->>I18N: Default to "en"
-    end
-    I18N->>UI: Update [data-i18n], [data-i18n-placeholder], document.title & <html lang>
-
-    Visitor->>UI: Clicks Language Button ("ҚАЗ")
-    UI->>I18N: setLanguage("kk")
-    I18N->>Storage: setItem("preferred_lang", "kk")
-    I18N->>UI: Re-render all text nodes in Kazakh (UTF-8)
-
-    Visitor->>UI: Submits Contact Form (Name, Subject, Message)
-    UI->>Main: handleContactSubmit(event)
-    Main->>Main: Validate non-empty & sanitize input
-    alt Validation Fails
-        Main->>UI: Display localized error message in active language
-    else Validation Succeeds
-        Main->>Visitor: Open pre-filled mailto:nurislamsyrgabayev@gmail.com
+    I18N->>UI: textContent, placeholders, aria-labels, title, html lang
+    Visitor->>UI: click data-testid="lang-kk"
+    Main->>I18N: setLanguage("kk")
+    I18N->>Storage: setItem("preferred_lang","kk")
+    Visitor->>UI: submit contact form
+    alt empty field
+        Main->>UI: localized error
+    else valid
+        Main->>Visitor: open mailto: draft in own email app
     end
 ```
 
-### 3.2 Component Diagram — Frontend & Hosting Architecture
 ```mermaid
 flowchart TB
-    subgraph Client["Client Browser (Desktop / Mobile)"]
-        HTML["index.html\n(Semantic HTML5 + ARIA)"]
-        CSS["custom.css + Tailwind CDN\n(Responsive Grid & Animations)"]
-        I18N["i18n.js\n(EN / KK / RU / TR Dictionary)"]
-        MAIN["main.js\n(Nav, Mobile Drawer, Form Validation)"]
-        LS[("Browser localStorage\n(Language Preference)")]
-
-        HTML --> CSS
-        HTML --> I18N
-        HTML --> MAIN
-        I18N <--> LS
+    subgraph Browser
+        HTML[index.html] --> CSS[Tailwind CDN + custom.css]
+        HTML --> I18N[i18n.js]
+        HTML --> MAIN[main.js]
         MAIN --> I18N
+        I18N <--> LS[(localStorage)]
     end
-
-    subgraph Hosting["InfinityFree Free Hosting (HTTPS)"]
-        HTDOCS["/htdocs Static Root"]
-    end
-
-    subgraph External["External Verified Endpoints"]
-        GH["GitHub (github.com/Nurisssss)"]
-        CF["Codeforces Profile"]
-        LI["LinkedIn Profile"]
-        MAIL["User Mail Client (mailto:)"]
-    end
-
-    HTDOCS -- "Serves Static Assets over TLS" --> Client
-    HTML -- "rel='noopener noreferrer'" --> GH
-    HTML -- "rel='noopener noreferrer'" --> CF
-    HTML -- "rel='noopener noreferrer'" --> LI
-    MAIN -- "Validated URI" --> MAIL
+    HOST[InfinityFree htdocs, HTTPS] --> Browser
+    HTML --> EXT[GitHub / Codeforces / LinkedIn]
+    MAIN --> MAIL[visitor's email app]
 ```
 
----
+## Architecture and page structure
 
-## 4. Technical Architecture & Design Decisions
+- **Static client-only architecture.** InfinityFree serves four kinds of files from `htdocs/`: `index.html`, `favicon.svg`, `css/custom.css`, `js/i18n.js`, `js/main.js`. There is no server code, database or API.
+- **`index.html`**: semantic structure only: `header` → `nav`, `main` → eight `section`s with `h2` headings, `footer`. English text is present in the HTML so the page is readable if JavaScript fails. Elements carry `data-i18n` keys, sections carry `data-section`, language buttons and the menu button carry `data-testid`.
+- **`js/i18n.js`**: `TRANSLATIONS = { en, kk, ru, tr }`, each with the same nested keys (`meta`, `a11y`, `nav`, `hero`, `edu`, `courses`, `ach`, `activities`, `projects`, `plans`, `contact`, `privacy`, `footer`), plus `setLanguage()`, `getCurrentLanguage()`, `getNestedValue()`.
+- **`js/main.js`**: wires up the language buttons, the mobile menu (toggle, Escape, close on link), the copy-email button and the contact form (`buildMailtoUrl()`).
+- **`css/custom.css`**: focus rings, active language pill, reduced-motion-aware fade-in. Layout and colours come from Tailwind utility classes.
 
-### 4.1 Language-Switching & Storage Mechanism
-- Every translatable element in `index.html` is tagged with `data-i18n="section.key"` (or `data-i18n-placeholder` for form inputs).
-- `src/js/i18n.js` stores a structured dictionary object `TRANSLATIONS = { en: {...}, kk: {...}, ru: {...}, tr: {...} }`.
-- Switching languages updates `document.documentElement.lang`, `<title>`, `<meta name="description">`, and every tagged DOM node via `textContent` (preventing HTML injection) while saving the choice in `localStorage`.
+## Navigation
 
-### 4.2 Key Design Decisions & Trade-Offs
-1. **Decision 1: Pure Static HTML/Tailwind/Vanilla JS vs. React/Next.js SPA**
-   - *Chosen:* Static HTML5 + Tailwind CSS (CDN) + Vanilla JS.
-   - *Trade-off:* Gives up component-level JSX templating, but eliminates Node.js build steps, avoids `node_modules` bloat, guarantees `< 100 KB` asset size, and deploys directly into InfinityFree's `/htdocs` folder with zero server compatibility issues.
-2. **Decision 2: Client-Side `mailto:` Composer vs. Third-Party Form Backend**
-   - *Chosen:* Client-side validated form that formats and triggers a `mailto:` intent alongside a one-click copy-email button.
-   - *Trade-off:* Requires the visitor to have an email client configured, but avoids exposing API keys in static frontend code, requires zero backend database on InfinityFree, and prevents third-party data harvesting of visitor messages.
-3. **Decision 3: Single-Page Section Navigation vs. Multi-Page HTML Files**
-   - *Chosen:* Single `index.html` with smooth anchor navigation and responsive sticky header.
-   - *Trade-off:* All sections load on initial request, but because the site is pure text and lightweight SVGs, initial load is nearly instantaneous and switching between English, Kazakh, Russian, and Turkish never triggers a network round-trip.
+- Sticky header on every screen size. At ≥ 1024 px the six section links are shown inline; below 1024 px they move into a drawer opened by the menu button (`data-testid="menu"`, `aria-expanded`, `aria-controls`). Escape or tapping a link closes it and focus returns to the button.
+- In-page anchors with `scroll-mt-20` so headings are not hidden under the sticky header; smooth scrolling unless the user prefers reduced motion.
+- A skip link ("Skip to main content", translated) is the first focusable element.
+- The breakpoint was moved from 768 px to 1024 px after the automated test found that the Russian navigation overflowed at 768 px.
+
+## Language switching
+
+1. The language buttons (`EN`, `ҚАЗ`, `РУС`, `TR`) are always visible in the header, including on mobile, so a visitor never has to open a menu to change language.
+2. A click calls `setLanguage(code)`, which:
+   - sets `document.documentElement.lang` (`en`, `kk`, `ru`, `tr`);
+   - sets `document.title` and `<meta name="description">`;
+   - replaces `textContent` of every `[data-i18n]`, the `placeholder` of every `[data-i18n-placeholder]` and the `aria-label` of every `[data-i18n-aria-label]`;
+   - marks the active button (`.active`, `aria-pressed="true"`);
+   - saves the code in `localStorage`.
+3. Validation and status messages of the contact form are read from the active dictionary when they are shown.
+4. `textContent` is used instead of `innerHTML`, so translation strings cannot inject markup.
+
+## Storage
+
+- **Browser:** only `localStorage["preferred_lang"]`. Wrapped in `try/catch` so private browsing modes that block storage simply fall back to English.
+- **Server:** none. The contact form builds a `mailto:` URL in the browser; no message is stored or sent anywhere by the site.
+- **Source and backup:** the Git repository on GitHub is the source of truth and the backup; the hosted copy can be re-created from `src/` at any time.
+
+## Design decisions and trade-offs
+
+| # | Decision | Alternatives | Trade-off accepted |
+| --- | --- | --- | --- |
+| D-01 | Static HTML + Tailwind CDN + vanilla JS | React / Next.js, PHP on InfinityFree | No components or templating, some repeated markup; in exchange no build step, no `node_modules`, nothing that can break on free hosting, and every line is easy to explain. The Tailwind Play CDN prints a "not for production" console warning and needs a third-party script; accepted to keep the no-build constraint (see R-07 in `05_ai_review.md`). |
+| D-02 | One page with anchor sections | One HTML file per section / per language | All content loads at once (~70 KB of own files), but language switching is instant without reloads and there is one place to keep the grader markers. Separate language URLs (`/kk/`) would be better for search engines; not needed for this site. |
+| D-03 | Client-side dictionary (`i18n.js`) instead of duplicated HTML per language | 4 copies of `index.html` | One structure, four dictionaries: no drift in layout between languages and a test can compare keys. Without JavaScript only English is shown. |
+| D-04 | `mailto:` composer instead of a form backend (Formspree etc.) | third-party form service, PHP mail on InfinityFree | Visitors need an email app and long messages must be shortened to fit URL limits; but no API key in public code, no third party receives visitor data, nothing to maintain on the host. |
+| D-05 | Language buttons always visible instead of hidden in the menu | language select inside the mobile drawer | Takes header space on 360 px screens (tested: still no overflow), but switching language is one tap from anywhere, which is the most important feature of the brief. |
+
+## Reused components
+
+| Component | How it is used | License |
+| --- | --- | --- |
+| Tailwind CSS (Play CDN) | utility classes for layout, colours, responsive grid | MIT |
+| Inter, JetBrains Mono (Google Fonts) | text with Kazakh/Cyrillic coverage, code-style labels | SIL OFL 1.1 |
+| GitHub mark (inline SVG) | icon in the GitHub link | GitHub logo guidelines |
+| Menu icon (inline SVG, Heroicons style) | mobile menu button | MIT |
+
+Full list with owners and sources: [`LICENSES.md`](../LICENSES.md).

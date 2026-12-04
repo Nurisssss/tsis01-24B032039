@@ -1,0 +1,37 @@
+%% Sequence diagram: page load, language switching and contact flow
+sequenceDiagram
+    actor Visitor
+    participant UI as index.html (DOM)
+    participant I18N as i18n.js
+    participant Storage as localStorage
+    participant Main as main.js
+    participant Mail as Visitor's email app
+
+    Visitor->>UI: Open https://nurislam.free.nf
+    UI->>Main: DOMContentLoaded
+    Main->>I18N: getCurrentLanguage()
+    I18N->>Storage: getItem("preferred_lang")
+    alt saved language (kk / ru / en / tr)
+        Storage-->>I18N: language code
+    else first visit or storage blocked
+        I18N-->>I18N: default "en"
+    end
+    Main->>I18N: setLanguage(lang)
+    I18N->>UI: textContent of [data-i18n], placeholders, aria-labels, title, meta description, html lang
+
+    Visitor->>UI: Click button data-testid="lang-kk"
+    UI->>Main: click handler
+    Main->>I18N: setLanguage("kk")
+    I18N->>UI: re-render all tagged text in Kazakh, set html lang="kk"
+    I18N->>Storage: setItem("preferred_lang", "kk")
+
+    Visitor->>UI: Submit contact form (name, subject, message)
+    UI->>Main: submit event (default prevented)
+    Main->>Main: trim and check required fields
+    alt a field is empty
+        Main->>UI: show localized error (role="alert")
+    else all fields filled
+        Main->>Main: buildMailtoUrl() - encode, shorten message to fit 2000 chars
+        Main->>UI: show localized "opening your email app" status
+        Main->>Mail: open mailto: draft (nothing is sent to any server)
+    end

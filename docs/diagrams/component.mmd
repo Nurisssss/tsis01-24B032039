@@ -1,0 +1,32 @@
+%% Component diagram: browser-side components, hosting and external endpoints
+flowchart TB
+    subgraph Browser["Visitor's browser (desktop / mobile)"]
+        HTML["index.html<br/>semantic sections + data-section / data-testid / data-i18n markers"]
+        CSS["Tailwind CSS (CDN) + css/custom.css"]
+        I18N["js/i18n.js<br/>TRANSLATIONS en/kk/ru/tr, setLanguage(), getCurrentLanguage()"]
+        MAIN["js/main.js<br/>language buttons, mobile menu, copy email, buildMailtoUrl()"]
+        LS[("localStorage<br/>preferred_lang")]
+        HTML --> CSS
+        HTML --> I18N
+        HTML --> MAIN
+        MAIN --> I18N
+        I18N <--> LS
+    end
+    subgraph Host["InfinityFree hosting (HTTPS)"]
+        HT["htdocs/<br/>index.html, favicon.svg, css/, js/"]
+    end
+    subgraph CDN["Public CDNs (HTTPS)"]
+        TW["cdn.tailwindcss.com"]
+        GF["fonts.googleapis.com / fonts.gstatic.com"]
+    end
+    subgraph Ext["External links (new tab, noopener)"]
+        GH["github.com/Nurisssss"]
+        CF["codeforces.com/profile/Nuris"]
+        LI["linkedin.com/in/nuriss"]
+    end
+    MAILAPP["Visitor's email app (mailto:)"]
+    HT -- "static files over TLS" --> Browser
+    TW --> CSS
+    GF --> CSS
+    HTML --> GH & CF & LI
+    MAIN --> MAILAPP

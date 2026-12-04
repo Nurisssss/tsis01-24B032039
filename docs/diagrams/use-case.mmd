@@ -1,0 +1,19 @@
+%% Use-case diagram (drawn as a flowchart, Mermaid has no native use-case type)
+flowchart LR
+    V([Visitor / recruiter / reviewer])
+    O([Owner])
+    subgraph Site["Personal website (nurislam.free.nf)"]
+        UC1((Read intro and profile links))
+        UC2((Switch language kk / ru / en / tr))
+        UC3((Browse education and subjects))
+        UC4((View achievements and activities))
+        UC5((Open projects on GitHub))
+        UC6((Read future plans))
+        UC7((Copy email / compose message))
+        UC8((Read privacy statement))
+        UC9((Use mobile menu))
+    end
+    UC10((Update content in i18n.js and redeploy))
+    V --- UC1 & UC2 & UC3 & UC4 & UC5 & UC6 & UC7 & UC8 & UC9
+    O --- UC10
+    UC7 -. includes .-> UCV((Validate fields))
