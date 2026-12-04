@@ -1,0 +1,36 @@
+Testing http://127.0.0.1:<port>/ (src/ of commit 807e12b, before iteration 3)
+PASS  A-01  UTF-8, viewport meta and meaningful <title>  -- Nurislam Syrgabayev — CS Student at KBTU & Codeforces Master
+FAIL  A-02  All 8 data-section blocks present  -- missing intro,education,subjects,activities,projects,plans,contact,privacy
+PASS  A-03-kk  Button lang-kk sets <html lang="kk"> and translates all tagged text  -- Нұрислам Сырғабаев — ҚБТУ студенті және Codeforces Master
+FAIL  A-03-ru  Button lang-ru sets <html lang="ru"> and translates all tagged text  -- same as EN: courses.c1Title
+PASS  A-03-en  Button lang-en sets <html lang="en"> and translates all tagged text  -- Nurislam Syrgabayev — CS Student at KBTU & Codeforces Master
+PASS  A-04  Kazakh-specific letters render in KK mode  -- Ә Ғ Қ Ң Ө Ұ Ү І
+PASS  A-05  Language choice persists after reload (localStorage)
+PASS  A-06  Every in-page navigation link points to an existing section  -- 15 anchors
+PASS  A-07  External links use HTTPS, open in new tab with rel=noopener noreferrer  -- 6 external links
+PASS  A-08  No insecure http:// assets  -- 7 assets checked
+PASS  A-09  Every <img> has alt text  -- 0 images on page
+PASS  A-10  Semantic landmarks header/nav/main/footer present
+PASS  A-11  First Tab focuses the skip link to #main-content  -- #main-content
+PASS  A-12  Empty contact form shows a localized (RU) validation message and does not open mail  -- Пожалуйста, заполните имя, тему и текст сообщения перед отправкой.
+FAIL  A-13  Valid long Kazakh/Russian message builds a decodable mailto: URI (<= 2000 chars)  -- no mailto produced
+FAIL  C-01  Education shows KBTU, the major and the previous high school
+FAIL  C-02  Six subject cards; no GPA, grades or phone number in any language  -- 0 cards
+FAIL  C-03  Activities list Codeforces, ICPC, olympiads, mentorship and hobbies  -- missing Codeforces,ICPC,IZhO,Eurasian,Mentorship,Football,Table Tennis
+FAIL  C-04  Projects link to the three correct GitHub repositories
+FAIL  C-05  Plans section mentions internships and a Master's degree in KK, RU and EN
+FAIL  C-06  Privacy section in every language says what is not published and that only the language is stored
+PASS  A-15  Keyboard focus shows a visible outline
+PASS  A-14  Desktop: no console errors, no failed or 4xx/5xx requests
+PASS  A-16  Own files (HTML, CSS, JS, icon) under 150 KB  -- 68 KB
+FAIL  S-01  Without JavaScript the page still shows the name and all 8 sections (English)  -- {"h1":"Nurislam Syrgabayev","n":0}
+PASS  R-360  360px wide: language buttons visible and no horizontal scrolling in EN/KK/RU/TR
+PASS  R-375  375px wide: language buttons visible and no horizontal scrolling in EN/KK/RU/TR
+PASS  M-01  Mobile menu opens, Escape closes it and returns focus to the menu button
+PASS  M-02  Tapping a mobile menu link closes the menu
+PASS  R-768  768px wide: language buttons visible and no horizontal scrolling in EN/KK/RU/TR
+PASS  R-1024  1024px wide: language buttons visible and no horizontal scrolling in EN/KK/RU/TR
+PASS  R-1440  1440px wide: language buttons visible and no horizontal scrolling in EN/KK/RU/TR
+FAIL  A-00  Grader markers data-testid lang-kk / lang-ru / lang-en / menu present  -- missing lang-kk,lang-ru,lang-en,lang-tr,menu
+
+22/33 checks passed
