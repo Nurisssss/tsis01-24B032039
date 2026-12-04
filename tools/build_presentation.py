@@ -80,7 +80,8 @@ slide("Development history", [
     "29 Nov · Gemini review applied, launch on InfinityFree after a DNS error with .freedev.app",
     "30 Nov · Read the submission guide: markers and template structure were missing",
     "4 Dec · Claude Code review: 8 sections + markers, template, 33 automated checks, fixes",
-    "4 Dec · Peer test on the hosted site, cache issue fixed, release v1.0",
+    "4 Dec · Peer test on the hosted site, cache issue fixed",
+    "4 Dec · Redesign with the UI/UX Pro Max skill (Swiss style, Cyrillic-safe fonts), release v1.0",
 ], notes="Three iterations: plan/design/prototype, scope and launch, alignment with the guide.")
 
 # 3 Key features
@@ -89,7 +90,7 @@ slide("Key features", [
     "Language buttons always visible, also on a 360 px phone; choice remembered",
     "8 sections: intro, education, subjects, activities, projects, plans, contact, privacy",
     "Contact without third parties: copy email or a validated mailto: draft",
-    "Accessible: landmarks, skip link, keyboard menu (Escape), translated aria-labels, AA contrast",
+    "Accessible: landmarks, skip link, keyboard menu (Escape), translated aria-labels, AA contrast, 40 px targets",
     "No personal identifiers: no phone, grades, address or documents",
 ], image="docs/evidence/hosted_desktop_ru.png", img_w=6.2)
 
@@ -108,7 +109,7 @@ slide("Requirements and traceability", [
     f'{count("US")} user stories with {count("AC")} Given/When/Then acceptance criteria, 3 iterations',
     f"{len(TESTS)} executed tests in tests.csv; every acceptance criterion is covered",
     f"{n_fail} tests failed first; each failure has a fix and a passing re-test",
-    "Automated: tests/site-check.mjs, 33 Playwright checks (22/33 on the old version, 33/33 now)",
+    "Automated: tests/site-check.mjs, 34 Playwright checks (22/33 on the old version, 34/34 now)",
 ])
 
 # 6 Testing results
@@ -123,11 +124,11 @@ slide("What the tests found", [
 
 # 7 AI workflow
 slide("AI workflow and agentic review", [
-    "11 preserved exchanges: planning, implementation, testing, debugging, refactoring, review",
+    "12 preserved exchanges: planning, implementation, testing, debugging, refactoring, review",
     "Context engineering: slides, CV (private parts excluded), real README, AGENTS.md, guide, template",
-    "15 verified findings: 8 accepted, 5 corrected, 2 rejected",
+    "20 verified findings: 10 accepted, 6 corrected, 4 rejected",
     "Corrected: mailto length cap, AI-written test results, ICPC wording, project texts, skills level",
-    "Rejected: compiled Tailwind build (no build step), <noscript> notice (content already readable)",
+    "Rejected: compiled Tailwind build, <noscript> notice, Latin-only fonts, scroll-reveal animation",
     "Private data in saved chats redacted (phone, GPA, demo logins, teammates' names)",
 ])
 

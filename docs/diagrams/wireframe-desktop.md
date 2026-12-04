@@ -1,48 +1,44 @@
 # Wireframe: desktop (>= 1024 px)
 
-Low-fidelity layout of `src/index.html`. Content width max 1024 px, centred.
+Low-fidelity layout of `src/index.html` (final design). Content width max 1152 px, centred. Each section has a numbered label column on the left (sticky while scrolling) and its content on the right.
 
 ```text
 +------------------------------------------------------------------------------------------+
-| NS.   Education  Subjects  Achievements  Projects  Plans  Contact     [EN|ҚАЗ|РУС|TR]    |  <- sticky header
+| NS.    Education  Subjects  Achievements  Projects  Plans  Contact     [EN|ҚАЗ|РУС|TR]   |  <- sticky header, current section highlighted
 +------------------------------------------------------------------------------------------+
 | [intro]                                                                                  |
-|  ( Almaty, Kazakhstan · Open to SWE internships )                                        |
-|  Nurislam Syrgabayev                                                                     |
-|  CS student at KBTU | Codeforces Master & ICPC NERC finalist | Algorithms & SWE           |
-|  Short 3-line bio ...                                                                    |
-|  [GitHub] [Codeforces (Master · 2179)] [LinkedIn] [Get in touch]                          |
+|  (• Almaty, Kazakhstan · Open to SWE internships)       +----------------------------+   |
+|  Nurislam Syrgabayev                                    | AT A GLANCE                |   |
+|  CS student at KBTU | Codeforces Master &               |  2179          36          |   |
+|  ICPC Northern Eurasia Finalist | Algorithms & SWE      |  CF max        place NERC  |   |
+|  Short bio ...                                          |  2×            4           |   |
+|  [GitHub] [CF Codeforces (Master · 2179)] [LinkedIn]    |  NERC finals   medals      |   |
+|  Get in touch ->                                        +----------------------------+   |
 +------------------------------------------------------------------------------------------+
-| [education]  EDUCATION (timeline)                                                        |
-|   o 2024 – present   KBTU · BSc Computer Science / IT · Almaty                           |
-|   o High school      Qyzylorda Bilim-Innovation Lyceum                                   |
+| 01            | o KBTU · BSc Computer Science / IT · Almaty          2024 – Present      |
+| Education     | o Qyzylorda Bilim-Innovation Lyceum                  High school         |
 +------------------------------------------------------------------------------------------+
-| [subjects]  COMPLETED SUBJECTS (3 x 2 grid)                                              |
-|   [AI-Powered SWE]      [Intro to ML]          [Linear Algebra]                          |
-|   [Calculus 1 & 2]      [Statistics]           [Discrete Structures]                     |
+| 02            | 01 AI-Powered SWE          | 02 Intro to ML                              |
+| Completed     | 03 Linear Algebra          | 04 Calculus 1 & 2                           |
+| subjects      | 05 Statistics              | 06 Discrete Structures     (2-column grid)   |
 +------------------------------------------------------------------------------------------+
-| [activities]  ACHIEVEMENTS & ACTIVITIES                                                  |
-|   Competitive programming (2 x 2 cards)                                                  |
-|   [Codeforces Master 2179]            [ICPC NERC 2025 · 36th · 1st degree]               |
-|   [ICPC NERC 2024 · 61st · 3rd deg.]  [IZhO / Eurasian / VKOSHP]                         |
-|   [Mentorship & extracurriculars: mentorship · football · table tennis]                  |
+| 03            | Competitive programming & achievements                                   |
+| Achievements  |  Codeforces ................................. [Master · Max 2179]        |
+| & activities  |  ICPC NERC 2025 .............................. [36th · 1st degree]       |
+|               |  ICPC NERC 2024 .............................. [61st · 3rd degree]       |
+|               |  Olympiads: IZhO · Eurasian · VKOSHP ......... [Gold, silver & bronze]   |
+|               | Mentorship & extracurriculars: [mentorship] [football] [table tennis]    |
 +------------------------------------------------------------------------------------------+
-| [projects]  PROJECTS                                                                     |
-|   Languages & tools: C++ Python Java JavaScript Angular Django Git                       |
-|   [CRM-for-small-business]  [codeforces-ml-predictor]  [room-checker]                    |
-|   [ View on GitHub -> ]     [ View on GitHub -> ]      [ View on GitHub -> ]             |
+| 04            | Languages & tools: C++ Python Java JavaScript Git                        |
+| Projects      | Also used (basic level): Angular Django                                  |
+|               | [CRM-for-small-business] [codeforces-ml-predictor] [room-checker]        |
 +------------------------------------------------------------------------------------------+
-| [plans]  FUTURE PLANS                                                                    |
-|   [Career & academic roadmap: internships -> Master's in Europe]                         |
+| 05 Plans      | [Career & academic roadmap: internships -> Master's in Europe]           |
 +------------------------------------------------------------------------------------------+
-| [contact]  CONTACT                                                                       |
-|   Intro text                       |  Your name      [______________]                    |
-|   Direct email  [email]  [Copy]    |  Subject        [______________]                    |
-|                                    |  Message        [______________]                    |
-|                                    |  (validation message)  [Compose email]              |
+| 06 Contact    | intro + [email] [Copy]          |  name / subject / message  [Compose]   |
 +------------------------------------------------------------------------------------------+
-| [privacy]  PRIVACY: what is not published, what is stored (language only)                |
+| 07 Privacy    | (shield) what is not published, what is stored (language only)          |
 +------------------------------------------------------------------------------------------+
-| © 2026 Nurislam Syrgabayev ...                                              Privacy      |  <- footer
+| © 2026 Nurislam Syrgabayev ...                                              Privacy      |
 +------------------------------------------------------------------------------------------+
 ```

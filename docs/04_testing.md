@@ -1,6 +1,6 @@
 # Testing, security and quality
 
-All executed tests are listed in [`tests.csv`](tests.csv) (35 tests: 29 PASS, 6 FAIL, each followed by a fix and a passing re-test). Only tests that were really run are reported. An earlier AI-generated test table (in the old `04_testing_qa.md`, see `ai/exchange-07.md`) marked tests as passed before they had been executed; it was removed.
+All executed tests are listed in [`tests.csv`](tests.csv) (38 tests: 31 PASS, 7 FAIL, each followed by a fix and a passing re-test). Only tests that were really run are reported. An earlier AI-generated test table (in the old `04_testing_qa.md`, see `ai/exchange-07.md`) marked tests as passed before they had been executed; it was removed.
 
 ## Traceability: acceptance criteria → tests
 
@@ -21,6 +21,7 @@ All executed tests are listed in [`tests.csv`](tests.csv) (35 tests: 29 PASS, 6 
 | AC-13 privacy statement | FR-08 / US-09 | T-19 | PASS |
 | (no AC) grader markers | guide rules | T-23 (FAIL), T-24 | PASS |
 | (no AC) NFR-04, NFR-05, NFR-06 | privacy, security, performance | T-20, T-25..T-31 | PASS |
+| (no AC) redesign regression, target size | NFR-03 | T-36, T-37 (FAIL), T-38 | PASS |
 
 ## Automated checks
 
@@ -32,12 +33,12 @@ node tests/site-check.mjs https://nurislam.free.nf/  # deployed site
 SHOTS=docs/evidence node tests/site-check.mjs        # also save screenshots
 ```
 
-It runs 33 checks: grader markers (`data-testid`, 8 `data-section`), `<meta charset>`, viewport, title, language switching with `<html lang>` and comparison of every tagged string against English, Kazakh letters, persistence after reload, anchors, external link safety, `http://` assets, image `alt`, landmarks, skip link, focus outline, contact form validation and mailto encoding, content of each section, console errors and failed requests, page weight, behaviour without JavaScript, and horizontal overflow at 360, 375, 768, 1024 and 1440 px in all four languages, including the mobile menu.
+It runs 34 checks: grader markers (`data-testid`, 8 `data-section`), `<meta charset>`, viewport, title, language switching with `<html lang>` and comparison of every tagged string against English, Kazakh letters, persistence after reload, anchors, external link safety, `http://` assets, image `alt`, landmarks, skip link, focus outline, contact form validation and mailto encoding, content of each section, console errors and failed requests, page weight, behaviour without JavaScript, and horizontal overflow at 360, 375, 768, 1024 and 1440 px in all four languages, including the mobile menu, and minimum touch-target size at 375 px (A-17).
 
 | Run | Version | Result | Output |
 | --- | --- | --- | --- |
-| 2026-12-04, before iteration 3 | `src/` of commit `807e12b` | 22 / 33 passed | [`evidence/site-check-before-807e12b.txt`](evidence/site-check-before-807e12b.txt) |
-| 2026-12-04, after fixes | current `src/` | 33 / 33 passed | [`evidence/site-check-local-2026-12-04.txt`](evidence/site-check-local-2026-12-04.txt) |
+| 2026-12-04, before iteration 3 | `src/` of commit `807e12b` | 22 / 33 passed (run before the target-size check A-17 existed) | [`evidence/site-check-before-807e12b.txt`](evidence/site-check-before-807e12b.txt) |
+| 2026-12-04, after fixes and the redesign | current `src/` | 34 / 34 passed | [`evidence/site-check-local-2026-12-04.txt`](evidence/site-check-local-2026-12-04.txt) |
 
 Most failures of the old version (C-01..C-06, S-01) only show that the content could not be located by `data-section`; the content itself was there. The real defects are listed below.
 
@@ -90,6 +91,7 @@ Screenshots from the local run: `evidence/local_desktop_en.png`, `local_desktop_
 | D-7 | No favicon: every visit requested a missing `/favicon.ico` on the host | code review | `favicon.svg` + `<link rel="icon">` | `26c85c6` | T-27 PASS |
 | D-8 | Escape did not close the mobile menu (iteration 2) | Gemini review (ai/exchange-07) | `keydown` handler, focus returns to button | `4048493` | T-13 PASS |
 | D-9 | Returning visitors could run a cached old `js/i18n.js` with the new `index.html`, so RU/KK navigation showed English labels and the old tagline | **peer tester** (T-32), cause found by testing in incognito and on other devices | `?v=1.0` version parameters on CSS/JS links | `e84cc11` | T-33 PASS |
+| D-10 | Email link only 20 px tall on phones (below the 24 px WCAG 2.2 target size) | new automated check A-17 during the redesign | `inline-flex min-h-10` | `319c7a6` | T-38 PASS |
 
 ## HTTPS, input validation, secrets, authentication, failure handling, backup
 

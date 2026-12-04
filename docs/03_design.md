@@ -24,7 +24,7 @@ https://nurislam.free.nf/  (index.html)
 └── footer: copyright, link to #privacy
 ```
 
-The first wireframes (iteration 1) had an "About" block that mixed hobbies and plans and kept the privacy notice in the footer. In iteration 3 they were changed to match the eight section names required by the submission guide.
+The wireframes were updated for the final redesign (two-column intro with the "at a glance" panel, numbered section labels). The first wireframes (iteration 1) had an "About" block that mixed hobbies and plans and kept the privacy notice in the footer. In iteration 3 they were changed to match the eight section names required by the submission guide.
 
 ## UML diagrams
 
@@ -77,8 +77,9 @@ flowchart TB
 - **Static client-only architecture.** InfinityFree serves four kinds of files from `htdocs/`: `index.html`, `favicon.svg`, `css/custom.css`, `js/i18n.js`, `js/main.js`. There is no server code, database or API.
 - **`index.html`**: semantic structure only: `header` → `nav`, `main` → eight `section`s with `h2` headings, `footer`. English text is present in the HTML so the page is readable if JavaScript fails. Elements carry `data-i18n` keys, sections carry `data-section`, language buttons and the menu button carry `data-testid`.
 - **`js/i18n.js`**: `TRANSLATIONS = { en, kk, ru, tr }`, each with the same nested keys (`meta`, `a11y`, `nav`, `hero`, `edu`, `courses`, `ach`, `activities`, `projects`, `plans`, `contact`, `privacy`, `footer`), plus `setLanguage()`, `getCurrentLanguage()`, `getNestedValue()`.
-- **`js/main.js`**: wires up the language buttons, the mobile menu (toggle, Escape, close on link), the copy-email button and the contact form (`buildMailtoUrl()`).
-- **`css/custom.css`**: focus rings, active language pill, reduced-motion-aware fade-in. Layout and colours come from Tailwind utility classes.
+- **`js/main.js`**: wires up the language buttons, the mobile menu (toggle, Escape, close on link), a scroll-spy that marks the navigation link of the section in view with `aria-current`, the copy-email button and the contact form (`buildMailtoUrl()`).
+- **`css/custom.css`**: focus rings, active language pill, active navigation link, reduced-motion-aware fade-in. Layout and colours come from Tailwind utility classes.
+- **Visual system (iteration 3 redesign):** Manrope / Inter / JetBrains Mono, zinc greys with one blue accent, numbered section labels (01–07) beside the content on desktop, an "at a glance" panel with four verified numbers (2179, 36, 2×, 4) in the intro, touch targets of at least 40 px (36 px for the language buttons inside their 44 px group). The design direction came from the UI/UX Pro Max skill (`ai/exchange-12.md`) and was adapted to the trilingual requirement.
 
 ## Navigation
 
@@ -114,13 +115,17 @@ flowchart TB
 | D-03 | Client-side dictionary (`i18n.js`) instead of duplicated HTML per language | 4 copies of `index.html` | One structure, four dictionaries: no drift in layout between languages and a test can compare keys. Without JavaScript only English is shown. |
 | D-04 | `mailto:` composer instead of a form backend (Formspree etc.) | third-party form service, PHP mail on InfinityFree | Visitors need an email app and long messages must be shortened to fit URL limits; but no API key in public code, no third party receives visitor data, nothing to maintain on the host. |
 | D-05 | Language buttons always visible instead of hidden in the menu | language select inside the mobile drawer | Takes header space on 360 px screens (tested: still no overflow), but switching language is one tap from anywhere, which is the most important feature of the brief. |
+| D-06 | Manrope (headings) + Inter (body) + JetBrains Mono (labels) | Archivo + Space Grotesk (the pairing the UI/UX Pro Max skill recommended for a minimalist portfolio) | The recommended pair has **no Cyrillic** (Google Fonts subsets: latin, latin-ext, vietnamese), so Kazakh and Russian would fall back to a different system font. Manrope and Inter both ship `cyrillic-ext`, which contains Ә Ғ Қ Ң Ө Ұ Ү Һ І; cost: Manrope is a less distinctive display face. |
+| D-07 | Swiss / minimal layout: numbered section label column + content column, monochrome zinc palette with one blue accent (#2563EB), key facts as an "at a glance" panel | the first version's stack of pastel cards with indigo, amber and emerald badges | Calmer and easier to scan, matches the restrained Karpathy / Mihail Eric references; cost: less colour, and the label column is lost on phones (it stacks above the content). Scroll-triggered reveal animations suggested by the skill were **not** used: they hide content until it is scrolled into view, which breaks full-page screenshots used by the grader and adds a dependency (GSAP). |
 
 ## Reused components
 
 | Component | How it is used | License |
 | --- | --- | --- |
 | Tailwind CSS (Play CDN) | utility classes for layout, colours, responsive grid | MIT |
-| Inter, JetBrains Mono (Google Fonts) | text with Kazakh/Cyrillic coverage, code-style labels | SIL OFL 1.1 |
+| Inter, Manrope, JetBrains Mono (Google Fonts) | body text, headings, code-style labels; all with Kazakh/Cyrillic coverage | SIL OFL 1.1 |
+| Shield icon (inline SVG, Heroicons style) | privacy section | MIT |
+| UI/UX Pro Max skill (design tool, not shipped) | design-system recommendations used for the redesign | MIT |
 | GitHub mark (inline SVG) | icon in the GitHub link | GitHub logo guidelines |
 | Menu icon (inline SVG, Heroicons style) | mobile menu button | MIT |
 
