@@ -44,7 +44,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // 3. Copy email button
   const copyBtn = document.getElementById("copy-email-btn");
   const copyFeedback = document.getElementById("copy-feedback");
-  const PUBLIC_EMAIL = "nurislamsyrgabayev@gmail.com";
+  const PUBLIC_EMAIL = "nurislamsyrgabayev@gmail.com"; // also used in buildMailtoUrl()
 
   if (copyBtn && copyFeedback) {
     copyBtn.addEventListener("click", async () => {
@@ -83,15 +83,38 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
-      const encodedSubject = encodeURIComponent(`[Portfolio] ${subjectVal} — ${nameVal}`);
-      const encodedBody = encodeURIComponent(`From: ${nameVal}\n\n${messageVal}`);
-      const mailtoUrl = `mailto:${PUBLIC_EMAIL}?subject=${encodedSubject}&body=${encodedBody}`;
-
       formFeedback.textContent = getNestedValue(dict, "contact.successMsg");
-      formFeedback.className = "text-xs font-medium text-emerald-600";
+      formFeedback.className = "text-xs font-medium text-emerald-700";
       formFeedback.classList.remove("hidden");
 
-      window.location.href = mailtoUrl.slice(0, 1900);
+      window.location.href = buildMailtoUrl(nameVal, subjectVal, messageVal);
     });
   }
 });
+
+// Builds a mailto: URL that stays under MAX_MAILTO_LENGTH characters.
+// Long messages are shortened BEFORE encoding, so a percent-escape such as %D0%B0
+// (one Cyrillic letter) is never cut in half and the link always stays valid.
+const MAX_MAILTO_LENGTH = 1900;
+
+function buildMailtoUrl(name, subject, message) {
+  const email = "nurislamsyrgabayev@gmail.com";
+  const encodedSubject = encodeURIComponent(`[Portfolio] ${subject} — ${name}`);
+  const make = (text) => `mailto:${email}?subject=${encodedSubject}&body=${encodeURIComponent(`From: ${name}\n\n${text}`)}`;
+
+  const full = make(message);
+  if (full.length <= MAX_MAILTO_LENGTH) return full;
+
+  // Binary search for the longest prefix (by Unicode code points) that still fits.
+  const chars = Array.from(message);
+  let lo = 0;
+  let hi = chars.length;
+  while (lo < hi) {
+    const mid = Math.ceil((lo + hi) / 2);
+    if (make(chars.slice(0, mid).join("") + "…").length <= MAX_MAILTO_LENGTH) lo = mid;
+    else hi = mid - 1;
+  }
+  return make(chars.slice(0, lo).join("") + "…");
+}
+
+window.PortfolioContact = { buildMailtoUrl };
