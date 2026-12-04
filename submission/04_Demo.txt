@@ -1,0 +1,10 @@
+URL: https://nurislam.free.nf
+Commit: v1.0
+Test credentials: see submission form / not required (the site has no login)
+Known limitations:
+- Styling depends on the Tailwind Play CDN (cdn.tailwindcss.com); it logs a 'not for production' console warning, and if the CDN is unreachable the page is readable but unstyled.
+- Without JavaScript only the English text is shown; language switching needs JavaScript.
+- The contact form opens the visitor's own email app (mailto:); it does not work without an email app, and messages longer than about 300 Cyrillic or 1,700 Latin characters are shortened with an ellipsis to keep the link under 1,900 characters.
+- All four languages share one URL (no /kk/ or /ru/ pages), so search engines index only the English text.
+- Free InfinityFree hosting: no uptime guarantee, possible slow first response.
+- Automated tests ran in Chromium only; Firefox and Safari were not tested automatically.

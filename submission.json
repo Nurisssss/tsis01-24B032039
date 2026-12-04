@@ -1,0 +1,25 @@
+{
+  "student_id": "24B032039",
+  "full_name": "Nurislam Syrgabayev",
+  "group": "Tuesday 13:00-16:00",
+  "site_url": "https://nurislam.free.nf",
+  "repo_url": "https://github.com/Nurisssss/tsis01-24B032039",
+  "release_tag": "v1.0",
+  "vibe_platform": "Gemini",
+  "vibe_project_url": "https://share.gemini.google/FAaBZHsKllra",
+  "languages": [
+    "kk",
+    "ru",
+    "en",
+    "tr"
+  ],
+  "has_auth": false,
+  "known_limitations": [
+    "Styling depends on the Tailwind Play CDN (cdn.tailwindcss.com); it logs a 'not for production' console warning, and if the CDN is unreachable the page is readable but unstyled.",
+    "Without JavaScript only the English text is shown; language switching needs JavaScript.",
+    "The contact form opens the visitor's own email app (mailto:); it does not work without an email app, and messages longer than about 300 Cyrillic or 1,700 Latin characters are shortened with an ellipsis to keep the link under 1,900 characters.",
+    "All four languages share one URL (no /kk/ or /ru/ pages), so search engines index only the English text.",
+    "Free InfinityFree hosting: no uptime guarantee, possible slow first response.",
+    "Automated tests ran in Chromium only; Firefox and Safari were not tested automatically."
+  ]
+}

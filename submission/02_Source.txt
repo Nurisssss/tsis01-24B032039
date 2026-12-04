@@ -1,0 +1,10 @@
+Repository: https://github.com/Nurisssss/tsis01-24B032039
+Release tag: v1.0
+Vibe platform project: https://share.gemini.google/FAaBZHsKllra  (Gemini, model "Hydrogen": shared chat with the planning, design and first implementation)
+Second AI tool: Claude Code (agentic review, template alignment, automated tests); exchanges in ai/exchange-10.md and ai/exchange-11.md
+Website: https://nurislam.free.nf
+
+Complete source: src/ (uploaded unchanged to InfinityFree htdocs/)
+README and repository instructions: README.md, AGENTS.md
+Diagram sources: docs/diagrams/*.mmd (Mermaid), wireframes docs/diagrams/wireframe-*.md
+License information: LICENSES.md
