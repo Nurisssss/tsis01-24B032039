@@ -63,7 +63,7 @@ User stories (Given / When / Then criteria in the CSV): US-01 multilingual readi
 | AI invents facts (stack, places, metrics) | high | high | Facts fixed in the content inventory (`02_content_privacy.md`) before coding; project texts derived from the real READMEs; review of every generated sentence |
 | Weak or untranslated Kazakh/Russian text | medium | high | Owner reviews all languages; automated check fails if a tagged string stays identical to English |
 | Kazakh letters render wrongly on the host | low | medium | UTF-8 meta, Inter font with Cyrillic extended, check on deployed site |
-| InfinityFree account or DNS problems | medium | high | Static site that can be re-uploaded anywhere; source backed up in GitHub (a DNS error at signup was in fact solved by choosing another subdomain, see `ai/exchange-07.md`) |
+| InfinityFree account or DNS problems | medium | high | Static site that can be re-uploaded anywhere; source backed up in GitHub (a DNS error at signup was in fact solved by choosing another subdomain, see `ai/exchange-08.md`) |
 | Personal data leaks from the CV into the repo | medium | high | Phone and GPA classified "omitted"; repository searched for them; chat text redacted before saving |
 | Tailwind CDN unavailable | low | medium | Content and structure remain readable without CSS; documented limitation |
 
