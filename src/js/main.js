@@ -41,6 +41,25 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // 2b. Highlight the navigation link of the section currently in view (scroll-spy)
+  const navLinks = [...document.querySelectorAll(".nav-link")];
+  if ("IntersectionObserver" in window && navLinks.length) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const id = entry.target.id;
+          navLinks.forEach((link) => {
+            if (link.getAttribute("href") === `#${id}`) link.setAttribute("aria-current", "true");
+            else link.removeAttribute("aria-current");
+          });
+        });
+      },
+      { rootMargin: "-40% 0px -55% 0px" }
+    );
+    document.querySelectorAll("main section[id]").forEach((section) => observer.observe(section));
+  }
+
   // 3. Copy email button
   const copyBtn = document.getElementById("copy-email-btn");
   const copyFeedback = document.getElementById("copy-feedback");

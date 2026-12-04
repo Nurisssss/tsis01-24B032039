@@ -26,7 +26,12 @@ const TRANSLATIONS = {
       tagline: "CS Student at KBTU | Codeforces Master & ICPC Northern Eurasia Finalist | Algorithms & Software Engineering",
       bio: "Third-year Computer Science student at Kazakh-British Technical University with a strong foundation in algorithms, data structures, and software engineering. Proven track record in international programming competitions, bringing persistence and structured problem-solving to real-world systems.",
       cfBtn: "Codeforces (Master · 2179)",
-      contactBtn: "Get in Touch"
+      contactBtn: "Get in Touch",
+      glance: "At a glance",
+      stat1: "Codeforces max rating · Master",
+      stat2: "place at ICPC Northern Eurasia Finals 2025",
+      stat3: "ICPC Northern Eurasia Finals (2024, 2025)",
+      stat4: "olympiad medals (IZhO, Eurasian Team Olympiad)"
     },
     activities: {
       heading: "Achievements & Activities",
@@ -147,7 +152,12 @@ const TRANSLATIONS = {
       tagline: "ҚБТУ CS студенті | Codeforces Master және ICPC Солтүстік Еуразия финалисі | Алгоритмдер және бағдарламалық инженерия",
       bio: "Қазақ-Британ Техникалық Университетінің (ҚБТУ) Computer Science мамандығының 3-курс студенті. Алгоритмдер, деректер құрылымдары және бағдарламалық инженерия бойынша терең білімім бар. Халықаралық бағдарламалау олимпиадаларындағы тәжірибемді нақты жүйелерді жобалауда қолданамын.",
       cfBtn: "Codeforces (Master · 2179)",
-      contactBtn: "Байланысу"
+      contactBtn: "Байланысу",
+      glance: "Қысқаша",
+      stat1: "Codeforces максималды рейтингі · Master",
+      stat2: "ICPC Солтүстік Еуразия финалы 2025-тегі орын",
+      stat3: "ICPC Солтүстік Еуразия финалы (2024, 2025)",
+      stat4: "олимпиада медалі (IZhO, Еуразиялық командалық олимпиада)"
     },
     activities: {
       heading: "Жетістіктер мен белсенділік",
@@ -268,7 +278,12 @@ const TRANSLATIONS = {
       tagline: "Студент CS в КБТУ | Codeforces Master и финалист ICPC Северной Евразии | Алгоритмы и программная инженерия",
       bio: "Студент 3-го курса Computer Science в Казахстанско-Британском Техническом Университете (КБТУ) с сильной базой в алгоритмах, структурах данных и разработке ПО. Призёр международных олимпиад по программированию, применяющий системный подход к инженерным задачам.",
       cfBtn: "Codeforces (Master · 2179)",
-      contactBtn: "Связаться"
+      contactBtn: "Связаться",
+      glance: "Коротко",
+      stat1: "максимальный рейтинг Codeforces · Master",
+      stat2: "место в финале ICPC Северной Евразии 2025",
+      stat3: "финала ICPC Северной Евразии (2024, 2025)",
+      stat4: "олимпиадные медали (IZhO, Евразийская командная олимпиада)"
     },
     activities: {
       heading: "Достижения и внеучебная деятельность",
@@ -389,7 +404,12 @@ const TRANSLATIONS = {
       tagline: "KBTÜ Bilgisayar Bilimleri Öğrencisi | Codeforces Master & ICPC Kuzey Avrasya Finalisti | Algoritmalar ve Yazılım Mühendisliği",
       bio: "Kazak-İngiliz Teknik Üniversitesi'nde (KBTÜ) algoritma, veri yapıları ve yazılım mühendisliği temeline sahip 3. sınıf Bilgisayar Bilimleri öğrencisiyim. Uluslararası programlama yarışmalarındaki derecelerimi gerçek dünya yazılım sistemlerine aktarıyorum.",
       cfBtn: "Codeforces (Master · 2179)",
-      contactBtn: "İletişime Geç"
+      contactBtn: "İletişime Geç",
+      glance: "Bir bakışta",
+      stat1: "Codeforces maksimum puanı · Master",
+      stat2: "ICPC Kuzey Avrasya Finali 2025 sıralaması",
+      stat3: "ICPC Kuzey Avrasya Finali (2024, 2025)",
+      stat4: "olimpiyat madalyası (IZhO, Avrasya Takım Olimpiyatı)"
     },
     activities: {
       heading: "Başarılar ve Etkinlikler",

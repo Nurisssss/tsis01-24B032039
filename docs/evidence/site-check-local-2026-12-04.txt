@@ -22,15 +22,16 @@ PASS  C-05  Plans section mentions internships and a Master's degree in KK, RU a
 PASS  C-06  Privacy section in every language says what is not published and that only the language is stored
 PASS  A-15  Keyboard focus shows a visible outline
 PASS  A-14  Desktop: no console errors, no failed or 4xx/5xx requests
-PASS  A-16  Own files (HTML, CSS, JS, icon) under 150 KB  -- 75 KB
+PASS  A-16  Own files (HTML, CSS, JS, icon) under 150 KB  -- 80 KB
 PASS  S-01  Without JavaScript the page still shows the name and all 8 sections (English)  -- {"h1":"Nurislam Syrgabayev","n":8}
 PASS  R-360  360px wide: language buttons visible and no horizontal scrolling in EN/KK/RU/TR
 PASS  R-375  375px wide: language buttons visible and no horizontal scrolling in EN/KK/RU/TR
 PASS  M-01  Mobile menu opens, Escape closes it and returns focus to the menu button
 PASS  M-02  Tapping a mobile menu link closes the menu
+PASS  A-17  375 px: every visible control is at least 24x24 px (WCAG 2.2 target size); language buttons at least 36 px tall  -- language buttons 36px
 PASS  R-768  768px wide: language buttons visible and no horizontal scrolling in EN/KK/RU/TR
 PASS  R-1024  1024px wide: language buttons visible and no horizontal scrolling in EN/KK/RU/TR
 PASS  R-1440  1440px wide: language buttons visible and no horizontal scrolling in EN/KK/RU/TR
 PASS  A-00  Grader markers data-testid lang-kk / lang-ru / lang-en / menu present
 
-33/33 checks passed
+34/34 checks passed

@@ -130,7 +130,7 @@ async function main() {
       untranslated = Object.keys(st.texts).filter((k) => !same.has(k) && st.texts[k] === enTexts[k]);
     }
     record(`A-03-${lang}`, `Button lang-${lang} sets <html lang="${lang}"> and translates all tagged text`, st.lang === lang && st.pressed === lang && untranslated.length === 0, untranslated.length ? "same as EN: " + untranslated.join(",") : st.title);
-    if (shots && lang !== "en") await page.screenshot({ path: path.join(shots, `local_desktop_${lang}.png`), fullPage: true });
+    if (shots && lang !== "en") await page.waitForTimeout(400), await page.screenshot({ path: path.join(shots, `local_desktop_${lang}.png`), fullPage: true });
   }
   const kkText = await (async () => {
     await clickLang(page, "kk");
@@ -142,7 +142,7 @@ async function main() {
   await page.reload({ waitUntil: "networkidle" });
   record("A-05", "Language choice persists after reload (localStorage)", (await page.evaluate(() => document.documentElement.lang)) === "kk");
   await clickLang(page, "en");
-  if (shots) await page.screenshot({ path: path.join(shots, "local_desktop_en.png"), fullPage: true });
+  if (shots) await page.waitForTimeout(400), await page.screenshot({ path: path.join(shots, "local_desktop_en.png"), fullPage: true });
 
   const links = await page.evaluate(() =>
     [...document.querySelectorAll("a[href]")].map((a) => ({ href: a.getAttribute("href"), target: a.target, rel: a.rel }))
@@ -201,7 +201,7 @@ async function main() {
   const sec = (name) => page.evaluate((n) => document.querySelector(`[data-section="${n}"]`)?.innerText || "", name);
   const edu = await sec("education");
   record("C-01", "Education shows KBTU, the major and the previous high school", /Kazakh-British Technical University/.test(edu) && /Computer Science/.test(edu) && /Qyzylorda/.test(edu));
-  const subjCards = await page.evaluate(() => document.querySelectorAll('[data-section="subjects"] article').length);
+  const subjCards = await page.evaluate(() => document.querySelectorAll('[data-section="subjects"] h3').length);
   let gradeHits = [];
   for (const lang of ["en", "kk", "ru", "tr"]) {
     await clickLang(page, lang);
@@ -271,11 +271,11 @@ async function main() {
 
     if (w === 375) {
       await clickLang(pg, "en");
-      if (shots) await pg.screenshot({ path: path.join(shots, "local_mobile_375_en.png"), fullPage: false });
+      if (shots) await pg.waitForTimeout(400), await pg.screenshot({ path: path.join(shots, "local_mobile_375_en.png"), fullPage: false });
       const menu = await menuButton(pg);
       await menu.click();
       const opened = await pg.isVisible("#mobile-menu") && (await menu.getAttribute("aria-expanded")) === "true";
-      if (shots) await pg.screenshot({ path: path.join(shots, "local_mobile_375_menu.png"), fullPage: false });
+      if (shots) await pg.waitForTimeout(400), await pg.screenshot({ path: path.join(shots, "local_mobile_375_menu.png"), fullPage: false });
       await pg.keyboard.press("Escape");
       const closed = !(await pg.isVisible("#mobile-menu")) && (await menu.getAttribute("aria-expanded")) === "false";
       const focusBack = await pg.evaluate(() => document.activeElement?.id);
@@ -283,8 +283,16 @@ async function main() {
       await menu.click();
       await pg.click('#mobile-menu a[href="#projects"]');
       record("M-02", "Tapping a mobile menu link closes the menu", !(await pg.isVisible("#mobile-menu")));
+      const small = await pg.evaluate(() =>
+        [...document.querySelectorAll("header button, header a, main a, main button, main input, main textarea")]
+          .filter((e) => e.offsetParent !== null && !e.matches(".sr-only"))
+          .map((e) => ({ t: (e.dataset.testid || e.id || e.textContent.trim()).slice(0, 20), h: e.getBoundingClientRect().height, w: e.getBoundingClientRect().width }))
+          .filter((r) => r.h < 24 || r.w < 24)
+      );
+      const langH = await pg.evaluate(() => Math.min(...[...document.querySelectorAll("[data-lang-btn]")].map((b) => b.getBoundingClientRect().height)));
+      record("A-17", "375 px: every visible control is at least 24x24 px (WCAG 2.2 target size); language buttons at least 36 px tall", small.length === 0 && langH >= 36, small.length ? JSON.stringify(small) : `language buttons ${langH}px`);
       await clickLang(pg, "kk");
-      if (shots) await pg.screenshot({ path: path.join(shots, "local_mobile_375_kk.png"), fullPage: false });
+      if (shots) await pg.waitForTimeout(400), await pg.screenshot({ path: path.join(shots, "local_mobile_375_kk.png"), fullPage: false });
     }
     await pg.context().close();
   }
