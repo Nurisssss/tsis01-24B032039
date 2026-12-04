@@ -1,6 +1,6 @@
 # Testing, security and quality
 
-All executed tests are listed in [`tests.csv`](tests.csv) (31 tests: 26 PASS, 5 FAIL that were fixed and re-tested). Only tests that were really run are reported. An earlier AI-generated test table (in the old `04_testing_qa.md`, see `ai/exchange-07.md`) marked tests as passed before they had been executed; it was removed.
+All executed tests are listed in [`tests.csv`](tests.csv) (32 tests: 26 PASS, 6 FAIL that were fixed). Only tests that were really run are reported. An earlier AI-generated test table (in the old `04_testing_qa.md`, see `ai/exchange-07.md`) marked tests as passed before they had been executed; it was removed.
 
 ## Traceability: acceptance criteria → tests
 
@@ -63,14 +63,17 @@ Screenshots from the local run: `evidence/local_desktop_en.png`, `local_desktop_
 
 ## Manual user testing
 
-**Status: not done yet.** Manual testing with at least one other person (a classmate testing the deployed site on their own phone and laptop in Kazakh, Russian and English) is planned after the redeployment of the iteration 3 version. Its tasks, the tester's feedback and any defects will be added here and to `tests.csv` with the real date. Nothing is reported here until it has happened.
+**Tester:** Almas Zh., KBTU student from another group (a friend), not involved in the project.
+**Date and device:** 4 December 2026, 18:15 (UTC+5), his own laptop, deployed site `https://nurislam.free.nf`.
+**Tasks:** open the site, read the first screen, scroll through education, subjects, achievements and projects, switch languages.
 
-Planned tasks for the tester:
-1. Open `https://nurislam.free.nf` on your own phone; switch to ҚАЗ, РУС, EN.
-2. Find the projects and open one on GitHub.
-3. Use the menu to jump to "Plans", then come back to the top.
-4. Try to send an empty message, then a real one (the email app should open).
-5. Say what was confusing, unreadable or badly translated.
+**Feedback (his words, summarized faithfully):**
+
+- *Strong first impression above the fold:* the badge (Almaty, Kazakhstan · Open to SWE Internships), the name, the "Codeforces Master & ICPC Northern Eurasia Finalist" tagline and the row of buttons (GitHub, Codeforces (Master · 2179), LinkedIn, Get in Touch) tell a recruiter who I am and what I am looking for without scrolling.
+- *Scannable hierarchy and real proof:* the education timeline, the subjects grid, the achievement cards (max 2179, ICPC 36th place, IZhO, Eurasian Team Olympiad) and the project descriptions with specific contributions (`app.py` atomic purchase transaction, session expiry, lockout) "read like a crisp, authentic engineering portfolio rather than generic filler".
+- **Problem:** "When changing the language, some words are not translated. For example, in the Russian site there are still words like 'Subjects', 'Achievements' and etc."
+
+**Result:** T-32 FAIL. My own screenshot of the hosted site in Russian confirmed it (`evidence/hosted_desktop_ru_before_fix.png`): the navigation labels *Subjects, Achievements, Plans* and the old tagline ("финалист ICPC") came from an **old `js/i18n.js`** running with the **new `index.html`**. The local tests passed because locally both files were new, so this is a deployment defect (D-9), not a translation gap in the source. It was fixed by re-uploading the JavaScript files and adding version parameters (`?v=1.0`) to the CSS/JS links; the re-test on the hosted site is recorded in `06_deployment.md`.
 
 ## Defects and corrections
 
@@ -84,6 +87,7 @@ Planned tasks for the tester:
 | D-6 | `aria-label`s only in English ("Toggle navigation menu", "Language selector") | code review (R-03) | `data-i18n-aria-label` + translations in 4 languages | `26c85c6` | T-01..T-04 |
 | D-7 | No favicon: every visit requested a missing `/favicon.ico` on the host | code review | `favicon.svg` + `<link rel="icon">` | `26c85c6` | T-27 PASS |
 | D-8 | Escape did not close the mobile menu (iteration 2) | Gemini review (ai/exchange-07) | `keydown` handler, focus returns to button | `4048493` | T-13 PASS |
+| D-9 | On the hosted site the new `index.html` ran with an old `js/i18n.js`, so Russian/Kazakh navigation showed English labels and the old tagline | **peer tester** (T-32), confirmed by screenshot | re-upload `js/`, add `?v=1.0` cache-busting to CSS/JS links | commit "add cache-busting" | hosted re-test in `06_deployment.md` |
 
 ## HTTPS, input validation, secrets, authentication, failure handling, backup
 
