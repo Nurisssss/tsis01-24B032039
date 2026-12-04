@@ -1,0 +1,37 @@
+id,type,parent,text,priority,iteration
+FR-01,FR,,"The intro section shows the owner's name, a one-line identity, a short bio and links to GitHub, Codeforces and LinkedIn",high,1
+FR-02,FR,,"Visitor can switch between Kazakh, Russian and English (and bonus Turkish) on every main page; switching updates all text, the page title, meta description and <html lang>, and the choice is remembered",high,1
+FR-03,FR,,"The education section shows KBTU, the major (BSc Computer Science / IT, 2024–present) and the previous high school (Qyzylorda Bilim-Innovation Lyceum)",high,1
+FR-04,FR,,"The subjects section lists six completed KBTU subjects with an accurate short description of each",high,1
+FR-05,FR,,"The activities section shows competitive programming results (Codeforces, ICPC, olympiads), hobbies and extracurricular activities",high,1
+FR-06,FR,,"The projects section shows three public GitHub projects with an accurate description, technology label and a safe HTTPS link",medium,1
+FR-07,FR,,"The plans section describes future study and career plans (software engineering internships, Master's degree in Europe)",medium,1
+FR-08,FR,,"The contact section offers a public email with a copy button and a client-side validated mailto: composer; a privacy section states what is and is not published or stored",high,1
+NFR-01,NFR,,"Responsiveness: the layout works from 360 px to 1440 px wide with no horizontal scrolling in any language",high,1
+NFR-02,NFR,,"Usability: any section and any language is reachable in at most one click/tap from the sticky header or the mobile menu",medium,1
+NFR-03,NFR,,"Accessibility: semantic landmarks, skip link, keyboard operation with visible focus, translated aria-labels, alt text for every image, WCAG AA text contrast (>= 4.5:1)",high,2
+NFR-04,NFR,,"Privacy: no phone number, grades, home address, ID numbers or documents in the website, the repository or its history; the only data stored in the browser is the language choice",high,1
+NFR-05,NFR,,"Security and dependability: HTTPS for every host and asset, no secrets in the repository, text rendered with textContent, external links with rel=noopener noreferrer, content still readable in English if JavaScript fails",high,2
+NFR-06,NFR,,"Performance and maintainability: own files under 150 KB, no build step, all text kept in src/js/i18n.js separate from the HTML structure, zero console errors",medium,1
+US-01,US,FR-02,"As a Kazakh- or Russian-speaking visitor I want to read the whole site in my language",high,1
+AC-01,AC,US-01,"Given the home page, When I select KK, RU or EN, Then all tagged text, the title and <html lang> change to that language",high,1
+AC-02,AC,US-01,"Given I selected a language, When I reload the page, Then the site opens in the same language",medium,1
+US-02,US,FR-03,"As a Master's admissions reviewer I want to see the education and completed subjects so I can judge the academic background",high,1
+AC-03,AC,US-02,"Given the education section, When I read it, Then KBTU, the major with years and the previous high school are shown",high,1
+AC-04,AC,US-02,"Given the subjects section, When I read it in any language, Then six subjects with descriptions are shown and no grades appear",high,1
+US-03,US,FR-05,"As a recruiter I want to see verified achievements and activities so I can understand the owner's strengths",high,1
+AC-05,AC,US-03,"Given the activities section, When I open it, Then Codeforces, ICPC and olympiad results and the hobbies/mentorship are listed",high,1
+US-04,US,FR-06,"As a technical hiring manager I want to open the owner's projects on GitHub so I can read the code",medium,1
+AC-06,AC,US-04,"Given the projects section, When I click a project link, Then the correct HTTPS GitHub repository opens in a new tab with rel=noopener noreferrer",medium,1
+US-05,US,NFR-01,"As a mobile visitor on a 375 px screen I want a readable layout and a menu so I can browse without zooming",high,1
+AC-07,AC,US-05,"Given a 375 px wide screen, When I load the page in any language, Then there is no horizontal scrolling and the language buttons are visible",high,1
+AC-08,AC,US-05,"Given a 375 px wide screen, When I tap the menu button, Then the navigation opens; When I press Escape or tap a link, Then it closes",medium,2
+US-06,US,FR-08,"As a recruiter I want to contact the owner without a form that leaks my data to third parties",high,1
+AC-09,AC,US-06,"Given the contact form, When I submit it with an empty field, Then a validation message appears in the active language and no email is opened",high,1
+AC-10,AC,US-06,"Given the contact form, When I submit valid name, subject and message, Then my email app opens with a correctly encoded pre-filled draft",high,2
+US-07,US,FR-07,"As a mentor or peer I want to read the owner's future plans so I understand his direction",medium,1
+AC-11,AC,US-07,"Given the plans section, When I switch between KK, RU and EN, Then the plans for internships and a Master's degree in Europe are shown in that language",medium,1
+US-08,US,NFR-03,"As a keyboard user I want to reach every control without a mouse",medium,2
+AC-12,AC,US-08,"Given the page has just loaded, When I press Tab, Then the skip link is focused first and every link, button and field shows a visible focus ring",medium,2
+US-09,US,FR-08,"As a privacy-conscious visitor I want to know what the site publishes and stores",medium,3
+AC-13,AC,US-09,"Given any language, When I open the privacy section, Then it states that no phone number, grades, address or documents are published and that only the language choice is stored",medium,3

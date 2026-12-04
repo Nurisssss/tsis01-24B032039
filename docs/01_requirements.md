@@ -1,72 +1,96 @@
-# 01. Requirements Baseline & Agile Plan
+# Requirements baseline
 
-## 1. Project Context & Scope
-- **Project:** Personal Academic & Software Engineering Portfolio Website
-- **Owner:** Nurislam Syrgabayev (KBTU, BSc Computer Science / IT)
-- **Target Audience:**
-  1. Software engineering recruiters & internship hiring managers at global tech companies.
-  2. European Master's program admissions committees and academic faculty.
-  3. Competitive programming peers, mentees, and KBTU course evaluators.
-- **User Goals:** Quickly verify Nurislam's academic background, competitive programming achievements (ICPC, Codeforces, Olympiads), software engineering projects, technical skills, and contact channels in their preferred language.
-- **Constraints:**
-  - Must deploy cleanly on **InfinityFree** free static hosting (`htdocs/`) over HTTPS with zero paid domains or servers.
-  - Must support **Kazakh (`kk`), Russian (`ru`), English (`en`)**, plus bonus **Turkish (`tr`)**.
-  - Must be 100% original, truthful, and privacy-compliant.
-- **Exclusions (Out of Scope):**
-  - Cosmetic login/authentication pages without real backend security.
-  - Server-side database or paid API integrations.
-  - Sensitive private data (phone number, GPA, national ID, home address).
-- **Key Risks & Mitigations:**
-  - *Risk 1 (Encoding/Font issues in Kazakh/Russian):* Enforce `<meta charset="UTF-8">` and Google Fonts (`Inter`) supporting full Cyrillic & Kazakh extended glyphs.
-  - *Risk 2 (InfinityFree hosting limits):* Use pure static HTML/CSS/JS with local/CDN assets so there are zero server-side runtime failures.
-  - *Risk 3 (Inaccurate AI-generated text):* Lock all factual copy in a reviewed content inventory (`docs/02_content_ethics.md`) before code generation.
+The machine-readable list of all requirements, user stories and acceptance criteria is in [`requirements.csv`](requirements.csv). This page explains the context and the plan.
 
----
+## Target audience
 
-## 2. Functional Requirements (FR)
-- **FR-01 (Hero & Professional Identity):** The Home section shall display the owner's full name, tagline (*"CS Student at KBTU | Codeforces Master & ICPC Finalist | Algorithms & Software Engineering"*), short bio, and quick links to GitHub, Codeforces, and LinkedIn.
-- **FR-02 (Four-Language Switching):** The header navigation shall provide an accessible language switcher (`EN | ҚАЗ | РУС | TR`) on every view that updates all visible UI labels, content sections, form messages, and `<html lang="...">` attributes without losing scroll context.
-- **FR-03 (Education Timeline):** The website shall present a chronological education section covering Kazakh-British Technical University (KBTU, BSc CS/IT, 2024–Present) and Qyzylorda Bilim-Innovation Lyceum.
-- **FR-04 (Competitive Programming & Achievements):** The website shall showcase verified competitive programming milestones (Codeforces Master max rating 2179, ICPC Northern Eurasia Finals 2024 & 2025 diplomas, IZhO Silver/Bronze, Eurasian Team Olympiad Gold/Silver, VKOSHP).
-- **FR-05 (Completed Subjects Portfolio):** The website shall display selected KBTU courses (*AI-Powered Software Engineering, Introduction to Machine Learning, Linear Algebra, Calculus 1 & 2, Statistics, Discrete Structures*) with concise descriptions of acquired competencies.
-- **FR-06 (Software Projects Showcase):** The website shall present featured GitHub repositories (`CRM-for-small-business`, `codeforces-ml-predictor`, `room-checker`) with descriptions, tech stacks, and direct repository links.
-- **FR-07 (Hobbies, Extracurriculars & Future Plans):** The website shall present personal interests (*Mentorship, Football, Table Tennis*) and future academic/career goals (international SWE internships and pursuing a Master's degree in Europe).
-- **FR-08 (Contact & Privacy Notice):** The website shall provide safe contact options (public email `nurislamsyrgabayev@gmail.com`, social links, and a client-side validated mailto/message composer) alongside a clear privacy statement.
+1. **Recruiters and internship hiring managers** at software companies who want a quick, trustworthy overview of skills and projects.
+2. **Master's admissions committees** (Europe) and KBTU faculty who check education, subjects and academic achievements.
+3. **Competitive programming peers and mentees**, and the TSIS #01 evaluators.
 
----
+Visitors speak Kazakh, Russian or English (some Turkish), use both phones and laptops, and spend under a minute on a first visit.
 
-## 3. Non-Functional Requirements (NFR)
-- **NFR-01 (Responsiveness):** Layout shall adapt smoothly across mobile (`360px`), tablet (`768px`), and desktop (`1280px+`) viewports with zero horizontal overflow.
-- **NFR-02 (Usability):** Visitors shall be able to reach any section or switch languages within 1 click from the sticky navigation bar (or mobile drawer).
-- **NFR-03 (Accessibility):** All pages shall use semantic HTML5 landmarks, keyboard-focusable controls, `aria-label` attributes, descriptive `alt` text, and WCAG 2.1 AA color contrast ($\ge 4.5:1$).
-- **NFR-04 (Privacy & Ethics):** Zero private identifiers (phone number, GPA, physical address) shall exist in the DOM, source code, or git history.
-- **NFR-05 (Security & Dependability):** Site shall enforce HTTPS on InfinityFree, validate/sanitize any contact form inputs against XSS, include `rel="noopener noreferrer"` on external links, and degrade gracefully if JS fails.
-- **NFR-06 (Performance & Maintainability):** Total initial page weight (excluding external fonts) shall stay under `300 KB`, load in under `2 seconds`, and separate translations (`i18n.js`) from structure (`index.html`).
+## User goals
 
----
+- Understand in a few seconds who Nurislam is (KBTU CS student, Codeforces Master, ICPC Northern Eurasia Finals).
+- Check education, completed subjects and verified competition results.
+- Open real code on GitHub.
+- Read the site in their own language.
+- Contact him without giving their data to a third-party form service.
 
-## 4. User Stories & Acceptance Criteria
-- **US-01 (Multilingual Reading):** As an international recruiter or Kazakh-speaking visitor, I want to switch the site between English, Kazakh, Russian, and Turkish so I can read all details in my preferred language.
-  - **AC-01:** *Given* the user is on any section of the site, *When* they select `ҚАЗ`, `РУС`, `EN`, or `TR` in the navbar, *Then* all navigation items, headings, descriptions, and metadata update immediately in that language, `<html lang>` updates accordingly, and the selection persists across page reloads via `localStorage`.
-- **US-02 (Academic & Olympiad Verification):** As a European Master's admissions reviewer, I want to view Nurislam's KBTU degree, high school background, completed courses, and international olympiad records so I can evaluate his academic rigor.
-  - **AC-02:** *Given* a visitor navigates to Education & Achievements, *When* they inspect the entries, *Then* KBTU, Qyzylorda Bilim-Innovation Lyceum, the 6 core subjects, and verified ICPC/IZhO/Codeforces records are displayed clearly with zero private GPA or ID exposure.
-- **US-03 (Project Inspection):** As a technical hiring manager, I want to inspect Nurislam's software engineering projects and tech stacks with direct GitHub links so I can review his code.
-  - **AC-03:** *Given* a visitor scrolls to the Projects section, *When* they view the project cards, *Then* `CRM-for-small-business`, `codeforces-ml-predictor`, and `room-checker` display accurate descriptions, technology tags, and working HTTPS links to `github.com/Nurisssss/...` opening safely in a new tab.
-- **US-04 (Mobile Navigation):** As a mobile user on a `375px` screen, I want a collapsible mobile menu and stacked layout so I can browse comfortably without zooming or horizontal scrolling.
-  - **AC-04:** *Given* the viewport width is `< 768px`, *When* the user taps the mobile menu button, *Then* navigation links and language options open cleanly, remain keyboard/touch accessible, and cause zero horizontal scroll.
-- **US-05 (Safe Contact):** As a collaborator or recruiter, I want to copy Nurislam's public email or compose a validated message without exposing unnecessary personal data.
-  - **AC-05:** *Given* a visitor is in the Contact section, *When* they submit the message form with empty or invalid fields, *Then* localized validation feedback appears in the active language; *When* valid inputs are submitted, *Then* a pre-filled `mailto:` action triggers safely without backend data leakage.
-- **US-06 (Future Plans & Holistic Profile):** As a mentor or peer, I want to learn about Nurislam's extracurriculars and future goals so I understand his direction beyond coursework.
-  - **AC-06:** *Given* a visitor opens the About/Future section, *When* they read the content, *Then* his mentorship, football, and table tennis interests along with his SWE internship and European Master's plans are clearly presented in all 4 languages.
+## Scope
 
----
+Single-page static website with eight sections: intro, education, subjects, activities, projects, plans, contact, privacy. Four languages (kk, ru, en required; tr bonus) with a language switcher in the header of every view, a mobile menu, a copy-email button and a `mailto:` message composer.
 
-## 5. Prioritized Agile Backlog & Iterations
-| ID | Backlog Item | Priority | Iteration | Status |
-|---|---|---|---|---|
-| BL-01 | Define requirements, user stories, and privacy/ethics baseline | High | Iteration 1 | Done |
-| BL-02 | Create sitemap, wireframes, and Mermaid UML diagrams | High | Iteration 1 | Planned |
-| BL-03 | Generate semantic HTML5 + Tailwind layout (`EN` baseline) | High | Iteration 2 | Planned |
-| BL-04 | Implement 4-language `i18n.js` engine (`EN`, `KK`, `RU`, `TR`) | High | Iteration 2 | Planned |
-| BL-05 | Add responsive mobile menu, subtle animations, and contact form validation | Medium | Iteration 2 | Planned |
-| BL-06 | Execute 12+ QA tests, agentic code review, and InfinityFree HTTPS launch | High | Iteration 3 | Planned |
+Functional requirements (details and priorities in the CSV):
+
+| ID | Requirement |
+| --- | --- |
+| FR-01 | Intro: name, identity line, bio, profile links |
+| FR-02 | Language switching kk / ru / en (+ tr) with `<html lang>`, title and persistence |
+| FR-03 | Education: KBTU, major, previous high school |
+| FR-04 | Six completed subjects with descriptions |
+| FR-05 | Activities: competitive programming, hobbies, extracurriculars |
+| FR-06 | Three GitHub projects with safe links |
+| FR-07 | Future plans |
+| FR-08 | Contact (email, copy, validated mailto) and privacy statement |
+
+Non-functional requirements:
+
+| ID | Quality | Measure |
+| --- | --- | --- |
+| NFR-01 | Responsiveness | 360–1440 px, no horizontal scroll in any language |
+| NFR-02 | Usability | any section or language in ≤ 1 click |
+| NFR-03 | Accessibility | landmarks, skip link, keyboard, translated aria-labels, WCAG AA contrast |
+| NFR-04 | Privacy | no phone, grades, address, IDs, documents; only language stored |
+| NFR-05 | Security / dependability | HTTPS everywhere, no secrets, `textContent`, `noopener`, readable without JS |
+| NFR-06 | Performance / maintainability | own files < 150 KB, no build step, text separated in `i18n.js`, 0 console errors |
+
+User stories (Given / When / Then criteria in the CSV): US-01 multilingual reading, US-02 education and subjects, US-03 achievements and activities, US-04 projects, US-05 mobile browsing, US-06 safe contact, US-07 future plans, US-08 keyboard use, US-09 privacy statement. 9 user stories, 13 acceptance criteria (AC-01..AC-13).
+
+## Constraints
+
+- Free InfinityFree hosting with a free subdomain (`nurislam.free.nf`), HTTPS. No paid hosting, domain or AI subscription.
+- Static files only (HTML, CSS, JS); InfinityFree's File Manager is the deployment channel.
+- Kazakh, Russian and English are mandatory and must be complete.
+- Only truthful information that the owner chose to publish.
+- Individual work; deadline 6 December 2026, 23:59 (UTC+5).
+
+## Risks
+
+| Risk | Likelihood | Impact | Mitigation |
+| --- | --- | --- | --- |
+| AI invents facts (stack, places, metrics) | high | high | Facts fixed in the content inventory (`02_content_privacy.md`) before coding; project texts derived from the real READMEs; review of every generated sentence |
+| Weak or untranslated Kazakh/Russian text | medium | high | Owner reviews all languages; automated check fails if a tagged string stays identical to English |
+| Kazakh letters render wrongly on the host | low | medium | UTF-8 meta, Inter font with Cyrillic extended, check on deployed site |
+| InfinityFree account or DNS problems | medium | high | Static site that can be re-uploaded anywhere; source backed up in GitHub (a DNS error at signup was in fact solved by choosing another subdomain, see `ai/exchange-07.md`) |
+| Personal data leaks from the CV into the repo | medium | high | Phone and GPA classified "omitted"; repository searched for them; chat text redacted before saving |
+| Tailwind CDN unavailable | low | medium | Content and structure remain readable without CSS; documented limitation |
+
+## Exclusions
+
+- No login or protected area (a cosmetic login would earn no credit and there is no private content to protect).
+- No backend, database, form service, analytics or cookies.
+- No photographs, certificates or documents.
+- No phone number, GPA or grades, home address, national ID.
+
+## Backlog and iterations
+
+| ID | Backlog item | Priority | Iteration | Status |
+| --- | --- | --- | --- | --- |
+| BL-01 | Requirements, user stories, content inventory and privacy classification | high | 1 | done |
+| BL-02 | Sitemap, wireframes, Mermaid sequence and component diagrams | high | 1 | done |
+| BL-03 | First vibe-coded prototype: semantic HTML + Tailwind + `i18n.js` in en / kk / ru / tr | high | 1 | done |
+| BL-04 | Scope decision on Turkish (dropped, then kept), mobile menu, contact composer | medium | 2 | done |
+| BL-05 | Agentic code review, QA log, README, deployment to InfinityFree | high | 2 | done |
+| BL-06 | Align with the submission guide: `data-testid` / `data-section` markers, split sections, privacy section, template file structure | high | 3 | done |
+| BL-07 | Automated browser checks, defect fixes (RU translation, 768 px overflow, mailto encoding, contrast), CSV traceability | high | 3 | done |
+| BL-08 | Redeploy, test the hosted site in all languages on desktop and mobile, peer test, tag `v1.0` | high | 3 | in progress |
+
+**Iteration 1 (28–29 Nov 2026), planning, design and first prototype.** Requirements and content inventory were written first, then the design, then the code. Change during the iteration: the CRM project description was corrected from an AI-assumed Django stack to the real Python standard library + SQLite stack after the README was given to the AI.
+
+**Iteration 2 (29–30 Nov 2026), scope and launch.** Turkish was first removed to keep scope to the three mandatory languages, then kept because it was already complete and reviewed. Review findings (Escape closes the menu, `noopener`, `textContent`) were applied and the site was deployed to `https://nurislam.free.nf`.
+
+**Iteration 3 (4–5 Dec 2026), alignment with the submission guide.** After reading the submission guide and template, sections were split to match the required `data-section` names (plans and activities were previously merged in "About", privacy was only in the footer), grader markers were added, the repository was restructured, and automated tests found and fixed four defects (see `04_testing.md`).
+
+What changed after each teacher supervision checkpoint is recorded in [`08_checkpoints.md`](08_checkpoints.md).
