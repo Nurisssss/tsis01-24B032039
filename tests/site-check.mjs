@@ -211,7 +211,7 @@ async function main() {
   await clickLang(page, "en");
   record("C-02", "Six subject cards; no GPA, grades or phone number in any language", subjCards === 6 && gradeHits.length === 0, `${subjCards} cards${gradeHits.length ? ", hits in " + gradeHits.join(",") : ""}`);
   const act = await sec("activities");
-  const actItems = ["Codeforces", "ICPC", "IZhO", "Eurasian", "Mentorship", "Football", "Table Tennis"].filter((w) => !act.includes(w));
+  const actItems = ["Codeforces", "ICPC", "IZhO", "Eurasian", "Mentorship", "Football", "Table Tennis"].filter((w) => !act.toLowerCase().includes(w.toLowerCase()));
   record("C-03", "Activities list Codeforces, ICPC, olympiads, mentorship and hobbies", actItems.length === 0, actItems.length ? "missing " + actItems.join(",") : "");
   const repoLinks = await page.evaluate(() => [...document.querySelectorAll('[data-section="projects"] a')].map((a) => a.href));
   const wantRepos = ["CRM-for-small-business", "codeforces-ml-predictor", "room-checker"].map((r) => `https://github.com/Nurisssss/${r}`);

@@ -12,11 +12,11 @@ All visible text is stored once per language in [`src/js/i18n.js`](../src/js/i18
 | education | Qyzylorda Bilim-Innovation Lyceum (previous high school) | owner (chat answer) | ✔ | ✔ | ✔ | ✔ |
 | subjects | AI-Powered Software Engineering, Introduction to Machine Learning, Linear Algebra, Calculus 1 & 2, Statistics, Discrete Structures, with one-line descriptions | owner (subject list); descriptions drafted by AI from the subject titles and reviewed by owner | ✔ | ✔ | ✔ | ✔ |
 | activities | Codeforces Master, max rating 2179 | public Codeforces profile, CV | ✔ | ✔ | ✔ | ✔ |
-| activities | ICPC Northern Eurasia Finals 2025 (36th place, 1st degree diploma) and 2024 (61st, 3rd degree) | owner (CV) | ✔ | ✔ | ✔ | ✔ |
+| activities | ICPC Northern Eurasia Finals 2025 (36th place, 1st degree diploma, 40 penalty minutes from World Finals qualification) and 2024 (61st, 3rd degree); identity line "ICPC Northern Eurasia Finalist" | owner (CV, confirmed) | ✔ | ✔ | ✔ | ✔ |
 | activities | IZhO silver 2024 / bronze 2023; Eurasian Team Olympiad gold and 1st place 2024 / silver 2023; VKOSHP 18th place | owner (CV) | ✔ | ✔ | ✔ | ✔ |
 | activities | Mentorship, football, table tennis | owner (chat answer) | ✔ | ✔ | ✔ | ✔ |
-| projects | CRM-for-small-business, codeforces-ml-predictor, room-checker (descriptions, tech labels, links) | the repositories' README files given by the owner | ✔ | ✔ | ✔ | ✔ |
-| projects | Languages and tools: C++, Python, Java, JavaScript, Angular, Django, Git | owner (CV) | technology names are not translated | | | |
+| projects | CRM-for-small-business (team course project, only my part described), codeforces-ml-predictor, room-checker (built with Bolt.new, JavaScript): descriptions, tech labels, links | the CRM README and the owner's descriptions of the other two | ✔ | ✔ | ✔ | ✔ |
+| projects | Languages and tools: C++, Python, Java, JavaScript, Git; "also used (basic level)": Angular, Django | owner (CV, confirmed level) | labels translated, technology names not | ✔ | ✔ | ✔ |
 | plans | SWE internships at international companies, then a Master's degree in Europe | owner (chat answer) | ✔ | ✔ | ✔ | ✔ |
 | contact | Public email, copy button, form labels, placeholders, validation and status messages | owner approved publishing the email | ✔ | ✔ | ✔ | ✔ |
 | privacy | Privacy statement | written for this site | ✔ | ✔ | ✔ | ✔ |

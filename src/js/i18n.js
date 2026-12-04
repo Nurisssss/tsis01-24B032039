@@ -3,7 +3,7 @@ const TRANSLATIONS = {
     meta: {
       title: "Nurislam Syrgabayev — CS Student at KBTU & Codeforces Master",
       description:
-        "Personal academic and software engineering portfolio of Nurislam Syrgabayev — Computer Science student at KBTU, Codeforces Master (2179), and ICPC Finalist."
+        "Personal academic and software engineering portfolio of Nurislam Syrgabayev — Computer Science student at KBTU, Codeforces Master (2179), ICPC Northern Eurasia Finalist."
     },
     a11y: {
       skip: "Skip to main content",
@@ -23,7 +23,7 @@ const TRANSLATIONS = {
     hero: {
       badge: "Almaty, Kazakhstan · Open to SWE Internships",
       name: "Nurislam Syrgabayev",
-      tagline: "CS Student at KBTU | Codeforces Master & ICPC Finalist | Algorithms & Software Engineering",
+      tagline: "CS Student at KBTU | Codeforces Master & ICPC Northern Eurasia Finalist | Algorithms & Software Engineering",
       bio: "Third-year Computer Science student at Kazakh-British Technical University with a strong foundation in algorithms, data structures, and software engineering. Proven track record in international programming competitions, bringing persistence and structured problem-solving to real-world systems.",
       cfBtn: "Codeforces (Master · 2179)",
       contactBtn: "Get in Touch"
@@ -32,8 +32,8 @@ const TRANSLATIONS = {
       heading: "Achievements & Activities",
       hobbiesTitle: "Mentorship & Extracurriculars",
       hobby1: "Mentorship: Helping younger students build problem-solving habits and prepare for programming olympiads.",
-      hobby2: "Football: Regular team play and campus matches for endurance and teamwork.",
-      hobby3: "Table Tennis: Fast-paced reaction training and friendly campus tournaments."
+      hobby2: "Football: a team sport I play for fitness and teamwork.",
+      hobby3: "Table tennis: a fast game that trains reaction and focus."
     },
     plans: {
       heading: "Future Plans",
@@ -86,11 +86,12 @@ const TRANSLATIONS = {
     projects: {
       heading: "Projects & Engineering Work",
       skillsLabel: "Languages & tools I use",
+      skillsFamiliar: "Also used (basic level)",
       p1Desc:
-        "Zero-dependency retail & loyalty CRM prototype built with the Python standard library and SQLite. Implemented role-based authentication, brute-force lockout, session expiry, and atomic ACID purchase transactions.",
+        "Team project (university course): a dependency-free retail & loyalty CRM prototype built with the Python standard library and SQLite. My part was app.py: role-based login, lockout after repeated wrong passwords, session expiry, and the atomic purchase transaction that updates stock and loyalty points together.",
       p2Desc:
         "Machine learning predictor that analyzes problem attributes and metadata to estimate Codeforces problem difficulty ratings.",
-      p3Desc: "Room availability checker platform designed to track and display open rooms cleanly and reliably.",
+      p3Desc: "Room availability checker: a small web app for checking which rooms are free, built with Bolt.new.",
       viewRepo: "View on GitHub"
     },
     contact: {
@@ -123,7 +124,7 @@ const TRANSLATIONS = {
     meta: {
       title: "Нұрислам Сырғабаев — ҚБТУ студенті және Codeforces Master",
       description:
-        "Нұрислам Сырғабаевтың жеке академиялық және бағдарламалық инженерия портфолиосы — ҚБТУ Computer Science студенті, Codeforces Master (2179), ICPC финалисі."
+        "Нұрислам Сырғабаевтың жеке академиялық және бағдарламалық инженерия портфолиосы — ҚБТУ Computer Science студенті, Codeforces Master (2179), ICPC Солтүстік Еуразия финалисі."
     },
     a11y: {
       skip: "Негізгі мазмұнға өту",
@@ -143,7 +144,7 @@ const TRANSLATIONS = {
     hero: {
       badge: "Алматы, Қазақстан · SWE тағылымдамаларына ашық",
       name: "Нұрислам Сырғабаев",
-      tagline: "ҚБТУ CS студенті | Codeforces Master және ICPC финалисі | Алгоритмдер және бағдарламалық инженерия",
+      tagline: "ҚБТУ CS студенті | Codeforces Master және ICPC Солтүстік Еуразия финалисі | Алгоритмдер және бағдарламалық инженерия",
       bio: "Қазақ-Британ Техникалық Университетінің (ҚБТУ) Computer Science мамандығының 3-курс студенті. Алгоритмдер, деректер құрылымдары және бағдарламалық инженерия бойынша терең білімім бар. Халықаралық бағдарламалау олимпиадаларындағы тәжірибемді нақты жүйелерді жобалауда қолданамын.",
       cfBtn: "Codeforces (Master · 2179)",
       contactBtn: "Байланысу"
@@ -152,8 +153,8 @@ const TRANSLATIONS = {
       heading: "Жетістіктер мен белсенділік",
       hobbiesTitle: "Менторлық және бос уақыт",
       hobby1: "Менторлық: Жас оқушылар мен студенттерге алгоритмдік ойлауды дамытуға және олимпиадаларға дайындалуға көмектесу.",
-      hobby2: "Футбол: Командалық ойын және университеттік матчтар.",
-      hobby3: "Үстел теннисі: Жылдам реакцияны дамыту және кампустағы жолдастық турнирлер."
+      hobby2: "Футбол: денсаулық пен командалық жұмыс үшін ойнайтын командалық спорт түрі.",
+      hobby3: "Үстел теннисі: реакция мен зейінді дамытатын жылдам ойын."
     },
     plans: {
       heading: "Болашақ жоспарлар",
@@ -206,11 +207,12 @@ const TRANSLATIONS = {
     projects: {
       heading: "Жобалар және инженерлік жұмыстар",
       skillsLabel: "Қолданатын тілдер мен құралдар",
+      skillsFamiliar: "Сондай-ақ қолданғанмын (бастапқы деңгей)",
       p1Desc:
-        "Python стандартты кітапханасы мен SQLite негізінде сыртқы тәуелділіксіз жасалған шағын бизнеске арналған CRM прототипі. Рөлдік аутентификация, қауіпсіздік құлыптауы және атомарлық ACID сатып алу транзакциялары іске асырылды.",
+        "Командалық жоба (университет курсы): Python стандартты кітапханасы мен SQLite негізінде сыртқы тәуелділіксіз жасалған бөлшек сауда және бонус бағдарламасына арналған CRM прототипі. Менің бөлігім — app.py: рөлдік кіру, бірнеше рет қате құпиясөз енгізгенде бұғаттау, сессия мерзімінің өтуі және тауар қалдығы мен бонустарды бірге жаңартатын атомарлық сатып алу транзакциясы.",
       p2Desc:
         "Есеп сипаттамалары мен метадеректерін талдау арқылы Codeforces есептерінің күрделілік рейтингін болжайтын машиналық оқыту моделі.",
-      p3Desc: "Бос бөлмелердің қолжетімділігін нақты уақытта бақылауға арналған веб-платформа.",
+      p3Desc: "Бос бөлмелерді тексеруге арналған шағын веб-қосымша, Bolt.new көмегімен жасалған.",
       viewRepo: "GitHub-та көру"
     },
     contact: {
@@ -243,7 +245,7 @@ const TRANSLATIONS = {
     meta: {
       title: "Нурислам Сыргабаев — Студент КБТУ и Codeforces Master",
       description:
-        "Личное академическое и инженерное портфолио Нурислама Сыргабаева — студент Computer Science в КБТУ, Codeforces Master (2179) и финалист ICPC."
+        "Личное академическое и инженерное портфолио Нурислама Сыргабаева — студент Computer Science в КБТУ, Codeforces Master (2179), финалист ICPC Северной Евразии."
     },
     a11y: {
       skip: "Перейти к основному содержанию",
@@ -263,7 +265,7 @@ const TRANSLATIONS = {
     hero: {
       badge: "Алматы, Казахстан · Открыт к SWE-стажировкам",
       name: "Нурислам Сыргабаев",
-      tagline: "Студент CS в КБТУ | Codeforces Master и финалист ICPC | Алгоритмы и программная инженерия",
+      tagline: "Студент CS в КБТУ | Codeforces Master и финалист ICPC Северной Евразии | Алгоритмы и программная инженерия",
       bio: "Студент 3-го курса Computer Science в Казахстанско-Британском Техническом Университете (КБТУ) с сильной базой в алгоритмах, структурах данных и разработке ПО. Призёр международных олимпиад по программированию, применяющий системный подход к инженерным задачам.",
       cfBtn: "Codeforces (Master · 2179)",
       contactBtn: "Связаться"
@@ -272,8 +274,8 @@ const TRANSLATIONS = {
       heading: "Достижения и внеучебная деятельность",
       hobbiesTitle: "Менторство и внеучебная активность",
       hobby1: "Менторство: Помощь школьникам и студентам в освоении алгоритмов и подготовке к олимпиадам по программированию.",
-      hobby2: "Футбол: Командные игры и университетские матчи.",
-      hobby3: "Настольный теннис: Тренировка реакции и участие в кампусных турнирах."
+      hobby2: "Футбол: командный вид спорта, который помогает держать форму и работать в команде.",
+      hobby3: "Настольный теннис: быстрая игра, которая тренирует реакцию и концентрацию."
     },
     plans: {
       heading: "Планы на будущее",
@@ -326,11 +328,12 @@ const TRANSLATIONS = {
     projects: {
       heading: "Проекты и инженерные разработки",
       skillsLabel: "Языки и инструменты, которые я использую",
+      skillsFamiliar: "Также использовал (базовый уровень)",
       p1Desc:
-        "Прототип CRM-системы для малого бизнеса без внешних зависимостей (стандартная библиотека Python и SQLite). Реализовал ролевую аутентификацию, блокировку при подборе пароля, истечение сессий и атомарные ACID-транзакции покупок.",
+        "Командный проект (университетский курс): прототип CRM для розничного магазина с программой лояльности на стандартной библиотеке Python и SQLite, без внешних зависимостей. Моя часть — app.py: вход с ролями, блокировка после нескольких неверных паролей, истечение сессии и атомарная транзакция покупки, которая одновременно обновляет остатки и бонусы.",
       p2Desc:
         "Модель машинного обучения, анализирующая метаданные и теги задач для предсказания их рейтинговой сложности на Codeforces.",
-      p3Desc: "Веб-платформа для отслеживания и проверки доступности аудиторий в реальном времени.",
+      p3Desc: "Небольшое веб-приложение для проверки свободных помещений, созданное с помощью Bolt.new.",
       viewRepo: "Открыть на GitHub"
     },
     contact: {
@@ -363,7 +366,7 @@ const TRANSLATIONS = {
     meta: {
       title: "Nurislam Syrgabayev — KBTÜ Bilgisayar Bilimleri Öğrencisi & Codeforces Master",
       description:
-        "Nurislam Syrgabayev'in kişisel akademik ve yazılım mühendisliği portfolyosu — KBTÜ Bilgisayar Bilimleri öğrencisi, Codeforces Master (2179) ve ICPC Finalisti."
+        "Nurislam Syrgabayev'in kişisel akademik ve yazılım mühendisliği portfolyosu — KBTÜ Bilgisayar Bilimleri öğrencisi, Codeforces Master (2179), ICPC Kuzey Avrasya Finalisti."
     },
     a11y: {
       skip: "Ana içeriğe geç",
@@ -383,7 +386,7 @@ const TRANSLATIONS = {
     hero: {
       badge: "Almatı, Kazakistan · Yazılım Mühendisliği Stajlarına Açık",
       name: "Nurislam Syrgabayev",
-      tagline: "KBTÜ Bilgisayar Bilimleri Öğrencisi | Codeforces Master & ICPC Finalisti | Algoritmalar ve Yazılım Mühendisliği",
+      tagline: "KBTÜ Bilgisayar Bilimleri Öğrencisi | Codeforces Master & ICPC Kuzey Avrasya Finalisti | Algoritmalar ve Yazılım Mühendisliği",
       bio: "Kazak-İngiliz Teknik Üniversitesi'nde (KBTÜ) algoritma, veri yapıları ve yazılım mühendisliği temeline sahip 3. sınıf Bilgisayar Bilimleri öğrencisiyim. Uluslararası programlama yarışmalarındaki derecelerimi gerçek dünya yazılım sistemlerine aktarıyorum.",
       cfBtn: "Codeforces (Master · 2179)",
       contactBtn: "İletişime Geç"
@@ -392,8 +395,8 @@ const TRANSLATIONS = {
       heading: "Başarılar ve Etkinlikler",
       hobbiesTitle: "Mentorluk ve Ders Dışı Aktiviteler",
       hobby1: "Mentorluk: Genç öğrencilere problem çözme alışkanlığı kazandırmak ve programlama olimpiyatlarına hazırlanmalarına destek olmak.",
-      hobby2: "Futbol: Takım çalışması ve dayanıklılık için düzenli kampüs maçları.",
-      hobby3: "Masa Tenisi: Hızlı refleks gelişimi ve kampüs içi turnuvalar."
+      hobby2: "Futbol: formda kalmak ve takım çalışması için oynadığım bir takım sporu.",
+      hobby3: "Masa tenisi: refleksleri ve odaklanmayı geliştiren hızlı bir oyun."
     },
     plans: {
       heading: "Gelecek Planları",
@@ -446,11 +449,12 @@ const TRANSLATIONS = {
     projects: {
       heading: "Projeler ve Mühendislik Çalışmaları",
       skillsLabel: "Kullandığım diller ve araçlar",
+      skillsFamiliar: "Ayrıca kullandım (temel düzey)",
       p1Desc:
-        "Python standart kütüphanesi ve SQLite ile harici bağımlılık olmadan geliştirilen perakende ve sadakat CRM prototipi. Rol tabanlı kimlik doğrulama, kaba kuvvet kilitleme, oturum zaman aşımı ve atomik ACID satın alma işlemleri geliştirildi.",
+        "Takım projesi (üniversite dersi): Python standart kütüphanesi ve SQLite ile harici bağımlılık olmadan geliştirilen perakende ve sadakat programı CRM prototipi. Benim kısmım app.py idi: rol tabanlı giriş, art arda yanlış şifreden sonra kilitleme, oturum zaman aşımı ve stok ile sadakat puanlarını birlikte güncelleyen atomik satın alma işlemi.",
       p2Desc:
         "Problem özelliklerini ve meta verilerini analiz ederek Codeforces problem zorluk derecelerini tahmin eden makine öğrenmesi aracı.",
-      p3Desc: "Odaların müsaitlik durumunu gerçek zamanlı takip etmek ve görüntülemek için geliştirilmiş web platformu.",
+      p3Desc: "Hangi odaların boş olduğunu kontrol etmek için Bolt.new ile geliştirilmiş küçük bir web uygulaması.",
       viewRepo: "GitHub'da Görüntüle"
     },
     contact: {

@@ -22,7 +22,7 @@ PASS  C-05  Plans section mentions internships and a Master's degree in KK, RU a
 PASS  C-06  Privacy section in every language says what is not published and that only the language is stored
 PASS  A-15  Keyboard focus shows a visible outline
 PASS  A-14  Desktop: no console errors, no failed or 4xx/5xx requests
-PASS  A-16  Own files (HTML, CSS, JS, icon) under 150 KB  -- 73 KB
+PASS  A-16  Own files (HTML, CSS, JS, icon) under 150 KB  -- 75 KB
 PASS  S-01  Without JavaScript the page still shows the name and all 8 sections (English)  -- {"h1":"Nurislam Syrgabayev","n":8}
 PASS  R-360  360px wide: language buttons visible and no horizontal scrolling in EN/KK/RU/TR
 PASS  R-375  375px wide: language buttons visible and no horizontal scrolling in EN/KK/RU/TR
