@@ -8,7 +8,7 @@ Build a clean, fast, responsive personal academic & engineering portfolio websit
 
 ## 2. Hard Constraints & Privacy Rules
 - **NO Fabricated Claims:** Only use verified facts from `docs/02_content_ethics.md`. Do not invent internships, companies, grades, or metrics.
-- **Strict Privacy Exclusions:** NEVER include phone numbers (`[REMOVED]`), exact GPA (`[REMOVED]`), home address, or student ID numbers.
+- **Strict Privacy Exclusions:** NEVER include phone numbers, GPA or any grades, home address, national ID, documents or other private identifiers anywhere in the repository (code, docs, commit messages).
 - **Multilingual Parity:** Every visible text string, button, navigation label, page title, metadata description, validation message, and `alt` attribute MUST have complete, natural translations in **4 languages**:
   - `en` (English)
   - `kk` (Kazakh — verify Cyrillic/Kazakh characters `Ә, Ғ, Қ, Ң, Ө, Ұ, Ү, Һ, І`)

@@ -12,8 +12,8 @@
 | Hobbies | Mentorship, Football, Table Tennis | **Public** | Non-sensitive personal interests |
 | Future Plans | Global SWE internships; Master's degree in Europe | **Public** | Professional career statement |
 | Email Address | `nurislamsyrgabayev@gmail.com` | **Public** | Explicitly approved by owner for career outreach |
-| Phone Number | `[REMOVED]` | **Omitted** | Excluded per TSIS #01 privacy rules against personal identifiers |
-| Exact GPA | `[REMOVED]` | **Omitted** | Excluded per TSIS #01 rules prohibiting publication of grades |
+| Phone Number | Not published | **Omitted** | Excluded per TSIS #01 privacy rules against personal identifiers |
+| GPA / grades | Not published | **Omitted** | Excluded per TSIS #01 rules prohibiting publication of grades |
 | Home Address / ID | N/A | **Omitted** | Sensitive private identifier |
 
 ---

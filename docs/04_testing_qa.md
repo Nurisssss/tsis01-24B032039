@@ -31,7 +31,7 @@
 | TC-08 | Contact Happy Path | Enter valid Name, Subject, and Message; click `Compose Email` and test `Copy` button. | Copies `nurislamsyrgabayev@gmail.com` and opens pre-filled `mailto:` URI. | Clipboard copied + `mailto:` formatted properly. | **PASS** |
 | TC-09 | Keyboard & A11y | Tab through header, skip-link, language buttons, mobile menu (`Escape`), and form. | Visible focus rings on all interactive controls; `Escape` closes mobile drawer. | Full keyboard navigation verified. | **PASS** |
 | TC-10 | Browser Compatibility | Open site in Chrome/Edge and Firefox/Safari engines. | Consistent typography (`Inter`), Tailwind grid layout, and JS behavior. | Identical rendering across browsers. | **PASS** |
-| TC-11 | Privacy & Secret Audit | Search entire repository (`src/` and `docs/`) for phone-number patterns, GPA/grade values, or API keys. | Zero matches in codebase. | Confirmed zero sensitive strings present. | **PASS** |
+| TC-11 | Privacy & Secret Audit | Search the entire repository (`src/` and `docs/`) for phone-number patterns, GPA/grade values, or API keys. | Zero matches in codebase. | Confirmed zero sensitive strings present. | **PASS** |
 | TC-12 | Deployed HTTPS Check | Open InfinityFree `https://<subdomain>.freedev.app/` on desktop and mobile. | Valid TLS padlock, zero mixed-content warnings, all CSS/JS loaded. | *Run after Step 5 upload* | **PENDING** |
 | TC-13 | Peer Manual Testing | Have a KBTU classmate test navigation, 3-language switching, and mobile view on their phone. | Peer completes tasks without confusion; any UX feedback logged below. | *Run after Step 5 upload* | **PENDING** |
 
