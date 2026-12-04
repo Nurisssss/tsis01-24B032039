@@ -1,6 +1,7 @@
 # Exact initial prompt
 
-- **Tool:** Gemini (gemini.google.com web chat), model name not shown in the export
+- **Tool:** Gemini (gemini.google.com web chat), model "Hydrogen" as shown in the Gemini app
+- **Shared chat:** https://share.gemini.google/FAaBZHsKllra
 - **Date:** Saturday 28 November 2026, 15:36 (UTC+5)
 - **Attachment:** `Lesson 14 - Software Engineering - TSIS 01.pdf` (course slides)
 - **Full exchange:** [`ai/exchange-01.md`](../../ai/exchange-01.md)

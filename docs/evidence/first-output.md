@@ -1,6 +1,7 @@
 # First usable output
 
-- **Tool:** Gemini (gemini.google.com web chat), model name not shown in the export
+- **Tool:** Gemini (gemini.google.com web chat), model "Hydrogen" as shown in the Gemini app
+- **Shared chat:** https://share.gemini.google/FAaBZHsKllra
 - **Date:** Sunday 29 November 2026
 - **Prompt:** `ok, lets go to step 4` (with requirements, content and design already in the conversation), see [`ai/exchange-05.md`](../../ai/exchange-05.md)
 - **Committed as:** `f176d99` "implement responsive 4-language portfolio website (EN, KK, RU, TR)". Before committing I replaced the two placeholder links (Codeforces, LinkedIn) with my real profile URLs; everything else was committed as generated.

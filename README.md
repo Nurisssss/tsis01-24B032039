@@ -13,7 +13,7 @@ Personal academic and engineering website built for **Software Engineering, TSIS
 - **Website (HTTPS):** https://nurislam.free.nf
 - **Repository:** https://github.com/Nurisssss/tsis01-24B032039
 - **Release tag:** `v1.0`
-- **Vibe-coding / AI tool:** Gemini (chat), later Claude Code for the template alignment, see `ai/`
+- **Vibe-coding / AI tool:** Gemini (model "Hydrogen"), shared chat https://share.gemini.google/FAaBZHsKllra; later Claude Code for the template alignment, see `ai/`
 
 ## Scope
 

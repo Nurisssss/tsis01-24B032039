@@ -1,8 +1,8 @@
 ---
 id: 7
 date: 2026-11-29
-tool: Gemini (gemini.google.com web chat)
-model: Gemini (model name not shown in the chat export)
+tool: Gemini (gemini.google.com web chat, shared at https://share.gemini.google/FAaBZHsKllra)
+model: Hydrogen (model name shown in the Gemini app)
 stage: testing
 ---
 
