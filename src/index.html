@@ -27,6 +27,7 @@
       },
     };
   </script>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="css/custom.css" />
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased selection:bg-indigo-100 selection:text-indigo-900">
@@ -41,7 +42,7 @@
 
   <!-- Sticky Navigation -->
   <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
-    <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3.5 sm:px-6">
+    <div class="mx-auto flex max-w-5xl items-center justify-between gap-2 px-4 py-3.5 sm:px-6">
       <a
         href="#top"
         class="font-mono text-base font-semibold tracking-tight text-slate-900 hover:text-indigo-600 transition-colors"
@@ -50,35 +51,38 @@
       </a>
 
       <!-- Desktop Navigation -->
-      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
-        <a href="#about" class="hover:text-slate-950 transition-colors" data-i18n="nav.about">About</a>
+      <nav aria-label="Main navigation" data-i18n-aria-label="a11y.primaryNav" class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600">
         <a href="#education" class="hover:text-slate-950 transition-colors" data-i18n="nav.education">Education</a>
-        <a href="#achievements" class="hover:text-slate-950 transition-colors" data-i18n="nav.achievements">Achievements</a>
-        <a href="#courses" class="hover:text-slate-950 transition-colors" data-i18n="nav.courses">Courses</a>
+        <a href="#subjects" class="hover:text-slate-950 transition-colors" data-i18n="nav.subjects">Subjects</a>
+        <a href="#activities" class="hover:text-slate-950 transition-colors" data-i18n="nav.activities">Achievements</a>
         <a href="#projects" class="hover:text-slate-950 transition-colors" data-i18n="nav.projects">Projects</a>
+        <a href="#plans" class="hover:text-slate-950 transition-colors" data-i18n="nav.plans">Plans</a>
         <a href="#contact" class="hover:text-slate-950 transition-colors" data-i18n="nav.contact">Contact</a>
       </nav>
 
-      <!-- Language Switcher + Mobile Toggle -->
+      <!-- Language Switcher (visible on every screen size) + Mobile Toggle -->
       <div class="flex items-center gap-2">
         <div
           role="group"
-          aria-label="Language selector"
+          aria-label="Choose language"
+          data-i18n-aria-label="a11y.langGroup"
           class="inline-flex rounded-lg border border-slate-200 bg-slate-100/80 p-0.5 text-xs font-medium"
         >
-          <button type="button" data-lang-btn="en" class="lang-btn rounded-md px-2 py-1 transition-all">EN</button>
-          <button type="button" data-lang-btn="kk" class="lang-btn rounded-md px-2 py-1 transition-all">ҚАЗ</button>
-          <button type="button" data-lang-btn="ru" class="lang-btn rounded-md px-2 py-1 transition-all">РУС</button>
-          <button type="button" data-lang-btn="tr" class="lang-btn rounded-md px-2 py-1 transition-all">TR</button>
+          <button type="button" data-lang-btn="en" data-testid="lang-en" lang="en" aria-label="English" class="lang-btn rounded-md px-2 py-1 transition-all">EN</button>
+          <button type="button" data-lang-btn="kk" data-testid="lang-kk" lang="kk" aria-label="Қазақша" class="lang-btn rounded-md px-2 py-1 transition-all">ҚАЗ</button>
+          <button type="button" data-lang-btn="ru" data-testid="lang-ru" lang="ru" aria-label="Русский" class="lang-btn rounded-md px-2 py-1 transition-all">РУС</button>
+          <button type="button" data-lang-btn="tr" data-testid="lang-tr" lang="tr" aria-label="Türkçe" class="lang-btn rounded-md px-2 py-1 transition-all">TR</button>
         </div>
 
         <button
           id="mobile-menu-btn"
           type="button"
+          data-testid="menu"
           aria-expanded="false"
           aria-controls="mobile-menu"
-          aria-label="Toggle navigation menu"
-          class="inline-flex items-center justify-center rounded-lg border border-slate-200 p-2 text-slate-600 hover:bg-slate-100 hover:text-slate-900 md:hidden"
+          aria-label="Open or close the navigation menu"
+          data-i18n-aria-label="a11y.menu"
+          class="inline-flex items-center justify-center rounded-lg border border-slate-200 p-2 text-slate-600 hover:bg-slate-100 hover:text-slate-900 lg:hidden"
         >
           <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
@@ -90,15 +94,16 @@
     <!-- Mobile Navigation Drawer -->
     <nav
       id="mobile-menu"
-      aria-label="Mobile Navigation"
-      class="hidden border-t border-slate-200 bg-white px-4 py-3 md:hidden"
+      aria-label="Mobile navigation"
+      data-i18n-aria-label="a11y.mobileNav"
+      class="hidden border-t border-slate-200 bg-white px-4 py-3 lg:hidden"
     >
       <div class="flex flex-col space-y-2.5 text-sm font-medium text-slate-700">
-        <a href="#about" class="mobile-nav-link rounded-md px-2 py-1.5 hover:bg-slate-100" data-i18n="nav.about">About</a>
         <a href="#education" class="mobile-nav-link rounded-md px-2 py-1.5 hover:bg-slate-100" data-i18n="nav.education">Education</a>
-        <a href="#achievements" class="mobile-nav-link rounded-md px-2 py-1.5 hover:bg-slate-100" data-i18n="nav.achievements">Achievements</a>
-        <a href="#courses" class="mobile-nav-link rounded-md px-2 py-1.5 hover:bg-slate-100" data-i18n="nav.courses">Courses</a>
+        <a href="#subjects" class="mobile-nav-link rounded-md px-2 py-1.5 hover:bg-slate-100" data-i18n="nav.subjects">Subjects</a>
+        <a href="#activities" class="mobile-nav-link rounded-md px-2 py-1.5 hover:bg-slate-100" data-i18n="nav.activities">Achievements</a>
         <a href="#projects" class="mobile-nav-link rounded-md px-2 py-1.5 hover:bg-slate-100" data-i18n="nav.projects">Projects</a>
+        <a href="#plans" class="mobile-nav-link rounded-md px-2 py-1.5 hover:bg-slate-100" data-i18n="nav.plans">Plans</a>
         <a href="#contact" class="mobile-nav-link rounded-md px-2 py-1.5 hover:bg-slate-100" data-i18n="nav.contact">Contact</a>
       </div>
     </nav>
@@ -106,7 +111,7 @@
 
   <main id="main-content" class="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14 space-y-16">
     <!-- Hero Section -->
-    <section id="top" class="fade-in space-y-5">
+    <section id="top" data-section="intro" class="fade-in space-y-5">
       <div class="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50/70 px-3 py-1 text-xs font-medium text-indigo-700">
         <span class="h-1.5 w-1.5 rounded-full bg-indigo-600"></span>
         <span data-i18n="hero.badge">Almaty, Kazakhstan · Open to SWE Internships</span>
@@ -169,55 +174,8 @@
 
     <hr class="border-slate-200" />
 
-    <!-- About, Interests & Future Plans -->
-    <section id="about" class="scroll-mt-20 space-y-6">
-      <h2 class="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl" data-i18n="about.heading">
-        About, Interests &amp; Future Plans
-      </h2>
-
-      <div class="grid gap-6 md:grid-cols-2">
-        <article class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm space-y-3">
-          <h3 class="text-base font-semibold text-slate-900" data-i18n="about.futureTitle">
-            Career &amp; Academic Roadmap
-          </h3>
-          <p class="text-sm leading-relaxed text-slate-600" data-i18n="about.futureDesc">
-            Currently completing my Bachelor's degree in Computer Science / Information Technology at KBTU. My immediate focus is securing software engineering internships at world-class technology companies to apply algorithmic rigor at production scale, followed by pursuing a Master's degree in Europe.
-          </p>
-          <div class="pt-1 flex flex-wrap gap-2">
-            <span class="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-xs text-slate-700">C++</span>
-            <span class="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-xs text-slate-700">Python</span>
-            <span class="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-xs text-slate-700">Java</span>
-            <span class="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-xs text-slate-700">JavaScript</span>
-            <span class="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-xs text-slate-700">Angular</span>
-            <span class="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-xs text-slate-700">Django</span>
-            <span class="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-xs text-slate-700">Git</span>
-          </div>
-        </article>
-
-        <article class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm space-y-3">
-          <h3 class="text-base font-semibold text-slate-900" data-i18n="about.hobbiesTitle">
-            Mentorship &amp; Extracurriculars
-          </h3>
-          <ul class="space-y-2.5 text-sm text-slate-600">
-            <li class="flex items-start gap-2.5">
-              <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-600"></span>
-              <span data-i18n="about.hobby1">Mentorship: Helping younger students build problem-solving habits and prepare for programming olympiads.</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-600"></span>
-              <span data-i18n="about.hobby2">Football: Regular team play and campus matches for endurance and teamwork.</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-600"></span>
-              <span data-i18n="about.hobby3">Table Tennis: Fast-paced reaction training and friendly campus tournaments.</span>
-            </li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
     <!-- Education Timeline -->
-    <section id="education" class="scroll-mt-20 space-y-6">
+    <section id="education" data-section="education" class="scroll-mt-20 space-y-6">
       <h2 class="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl" data-i18n="edu.heading">
         Education
       </h2>
@@ -262,69 +220,8 @@
       </div>
     </section>
 
-    <!-- Competitive Programming & Achievements -->
-    <section id="achievements" class="scroll-mt-20 space-y-6">
-      <h2 class="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl" data-i18n="ach.heading">
-        Competitive Programming &amp; Achievements
-      </h2>
-
-      <div class="grid gap-4 sm:grid-cols-2">
-        <article class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-          <div class="flex items-center justify-between">
-            <h3 class="text-base font-semibold text-slate-900">Codeforces</h3>
-            <span class="rounded-md bg-amber-50 px-2.5 py-0.5 font-mono text-xs font-semibold text-amber-700" data-i18n="ach.cfBadge">
-              Master · Max 2179
-            </span>
-          </div>
-          <p class="mt-2 text-sm text-slate-600" data-i18n="ach.cfDesc">
-            Achieved Master rank with a peak rating of 2179 through consistent performance in rated algorithmic rounds.
-          </p>
-        </article>
-
-        <article class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-          <div class="flex items-center justify-between">
-            <h3 class="text-base font-semibold text-slate-900">ICPC Northern Eurasia Finals (2025)</h3>
-            <span class="rounded-md bg-indigo-50 px-2.5 py-0.5 font-mono text-xs font-semibold text-indigo-700" data-i18n="ach.icpc25Badge">
-              36th Place · 1st Degree
-            </span>
-          </div>
-          <p class="mt-2 text-sm text-slate-600" data-i18n="ach.icpc25Desc">
-            Awarded 1st Degree Diploma; finished just 40 penalty minutes away from World Finals qualification through the regional final.
-          </p>
-        </article>
-
-        <article class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-          <div class="flex items-center justify-between">
-            <h3 class="text-base font-semibold text-slate-900">ICPC Northern Eurasia Finals (2024)</h3>
-            <span class="rounded-md bg-slate-100 px-2.5 py-0.5 font-mono text-xs font-semibold text-slate-700" data-i18n="ach.icpc24Badge">
-              61st Place · 3rd Degree
-            </span>
-          </div>
-          <p class="mt-2 text-sm text-slate-600" data-i18n="ach.icpc24Desc">
-            Earned 3rd Degree Diploma competing against top university teams across Northern Eurasia.
-          </p>
-        </article>
-
-        <article class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-          <div class="flex items-center justify-between">
-            <h3 class="text-base font-semibold text-slate-900" data-i18n="ach.olympTitle">
-              International &amp; Team Olympiads
-            </h3>
-            <span class="rounded-md bg-emerald-50 px-2.5 py-0.5 font-mono text-xs font-semibold text-emerald-700" data-i18n="ach.olympBadge">
-              Gold, Silver &amp; Bronze
-            </span>
-          </div>
-          <ul class="mt-2 space-y-1 text-sm text-slate-600">
-            <li data-i18n="ach.izho">International Zhautykov Olympiad (IZhO): Silver Medal (2024), Bronze Medal (2023)</li>
-            <li data-i18n="ach.eurasian">Eurasian Team Olympiad in Informatics: Gold Medal &amp; Absolute 1st Place (2024), Silver Medal (2023)</li>
-            <li data-i18n="ach.vkoshp">VKOSHP (24th Iteration): 18th Place</li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
     <!-- Completed KBTU Subjects -->
-    <section id="courses" class="scroll-mt-20 space-y-6">
+    <section id="subjects" data-section="subjects" class="scroll-mt-20 space-y-6">
       <h2 class="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl" data-i18n="courses.heading">
         Completed Subjects &amp; Learning Portfolio
       </h2>
@@ -374,11 +271,108 @@
       </div>
     </section>
 
+    <!-- Achievements, Hobbies & Extracurricular Activities -->
+    <section id="activities" data-section="activities" class="scroll-mt-20 space-y-6">
+      <h2 class="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl" data-i18n="activities.heading">
+        Achievements &amp; Activities
+      </h2>
+
+      <h3 class="text-base font-semibold text-slate-700" data-i18n="ach.heading">
+        Competitive Programming &amp; Achievements
+      </h3>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <article class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div class="flex items-center justify-between">
+            <h4 class="text-base font-semibold text-slate-900">Codeforces</h4>
+            <span class="rounded-md bg-amber-50 px-2.5 py-0.5 font-mono text-xs font-semibold text-amber-700" data-i18n="ach.cfBadge">
+              Master · Max 2179
+            </span>
+          </div>
+          <p class="mt-2 text-sm text-slate-600" data-i18n="ach.cfDesc">
+            Achieved Master rank with a peak rating of 2179 through consistent performance in rated algorithmic rounds.
+          </p>
+        </article>
+
+        <article class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div class="flex items-center justify-between">
+            <h4 class="text-base font-semibold text-slate-900">ICPC Northern Eurasia Finals (2025)</h4>
+            <span class="rounded-md bg-indigo-50 px-2.5 py-0.5 font-mono text-xs font-semibold text-indigo-700" data-i18n="ach.icpc25Badge">
+              36th Place · 1st Degree
+            </span>
+          </div>
+          <p class="mt-2 text-sm text-slate-600" data-i18n="ach.icpc25Desc">
+            Awarded 1st Degree Diploma; finished just 40 penalty minutes away from World Finals qualification through the regional final.
+          </p>
+        </article>
+
+        <article class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div class="flex items-center justify-between">
+            <h4 class="text-base font-semibold text-slate-900">ICPC Northern Eurasia Finals (2024)</h4>
+            <span class="rounded-md bg-slate-100 px-2.5 py-0.5 font-mono text-xs font-semibold text-slate-700" data-i18n="ach.icpc24Badge">
+              61st Place · 3rd Degree
+            </span>
+          </div>
+          <p class="mt-2 text-sm text-slate-600" data-i18n="ach.icpc24Desc">
+            Earned 3rd Degree Diploma competing against top university teams across Northern Eurasia.
+          </p>
+        </article>
+
+        <article class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div class="flex items-center justify-between">
+            <h4 class="text-base font-semibold text-slate-900" data-i18n="ach.olympTitle">
+              International &amp; Team Olympiads
+            </h4>
+            <span class="rounded-md bg-emerald-50 px-2.5 py-0.5 font-mono text-xs font-semibold text-emerald-700" data-i18n="ach.olympBadge">
+              Gold, Silver &amp; Bronze
+            </span>
+          </div>
+          <ul class="mt-2 space-y-1 text-sm text-slate-600">
+            <li data-i18n="ach.izho">International Zhautykov Olympiad (IZhO): Silver Medal (2024), Bronze Medal (2023)</li>
+            <li data-i18n="ach.eurasian">Eurasian Team Olympiad in Informatics: Gold Medal &amp; Absolute 1st Place (2024), Silver Medal (2023)</li>
+            <li data-i18n="ach.vkoshp">VKOSHP (24th Iteration): 18th Place</li>
+          </ul>
+        </article>
+      </div>
+
+        <article class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm space-y-3">
+          <h3 class="text-base font-semibold text-slate-900" data-i18n="activities.hobbiesTitle">
+            Mentorship &amp; Extracurriculars
+          </h3>
+          <ul class="space-y-2.5 text-sm text-slate-600">
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-600"></span>
+              <span data-i18n="activities.hobby1">Mentorship: Helping younger students build problem-solving habits and prepare for programming olympiads.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-600"></span>
+              <span data-i18n="activities.hobby2">Football: Regular team play and campus matches for endurance and teamwork.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-600"></span>
+              <span data-i18n="activities.hobby3">Table Tennis: Fast-paced reaction training and friendly campus tournaments.</span>
+            </li>
+          </ul>
+        </article>
+    </section>
+
     <!-- Software Projects -->
-    <section id="projects" class="scroll-mt-20 space-y-6">
+    <section id="projects" data-section="projects" class="scroll-mt-20 space-y-6">
       <h2 class="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl" data-i18n="projects.heading">
         Projects &amp; Engineering Work
       </h2>
+
+      <div class="space-y-2">
+        <p class="text-xs font-medium uppercase tracking-wider text-slate-500" data-i18n="projects.skillsLabel">Languages &amp; tools I use</p>
+        <div class="flex flex-wrap gap-2">
+          <span class="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-xs text-slate-700">C++</span>
+          <span class="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-xs text-slate-700">Python</span>
+          <span class="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-xs text-slate-700">Java</span>
+          <span class="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-xs text-slate-700">JavaScript</span>
+          <span class="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-xs text-slate-700">Angular</span>
+          <span class="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-xs text-slate-700">Django</span>
+          <span class="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-xs text-slate-700">Git</span>
+        </div>
+      </div>
 
       <div class="grid gap-5 md:grid-cols-3">
         <!-- Project 1 -->
@@ -455,8 +449,23 @@
       </div>
     </section>
 
+    <!-- Future Study & Career Plans -->
+    <section id="plans" data-section="plans" class="scroll-mt-20 space-y-6">
+      <h2 class="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl" data-i18n="plans.heading">
+        Future Plans
+      </h2>
+      <article class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm space-y-3">
+        <h3 class="text-base font-semibold text-slate-900" data-i18n="plans.title">
+          Career &amp; Academic Roadmap
+        </h3>
+        <p class="text-sm leading-relaxed text-slate-600" data-i18n="plans.desc">
+          Currently completing my Bachelor's degree in Computer Science / Information Technology at KBTU. My immediate focus is securing software engineering internships at world-class technology companies to apply algorithmic rigor at production scale, followed by pursuing a Master's degree in Europe.
+        </p>
+      </article>
+    </section>
+
     <!-- Contact Section -->
-    <section id="contact" class="scroll-mt-20 space-y-6">
+    <section id="contact" data-section="contact" class="scroll-mt-20 space-y-6">
       <h2 class="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl" data-i18n="contact.heading">
         Contact &amp; Outreach
       </h2>
@@ -468,7 +477,7 @@
           </p>
 
           <div class="rounded-xl border border-slate-200 bg-white p-4 space-y-2">
-            <span class="block text-xs font-medium uppercase tracking-wider text-slate-400" data-i18n="contact.emailLabel">
+            <span class="block text-xs font-medium uppercase tracking-wider text-slate-500" data-i18n="contact.emailLabel">
               Direct Email
             </span>
             <div class="flex items-center justify-between gap-2">
@@ -556,17 +565,25 @@
         </form>
       </div>
     </section>
+
+    <!-- Privacy Statement -->
+    <section id="privacy" data-section="privacy" class="scroll-mt-20 space-y-3">
+      <h2 class="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl" data-i18n="privacy.heading">
+        Privacy
+      </h2>
+      <p class="max-w-3xl text-sm leading-relaxed text-slate-600" data-i18n="privacy.text">
+        This site publishes only public academic and professional information that I chose to share. It does not show phone numbers, grades, addresses or documents. The contact form does not send or store anything on a server: it only opens your own email app with a pre-filled draft. The only thing saved in your browser is your language choice (localStorage).
+      </p>
+    </section>
   </main>
 
-  <!-- Footer & Privacy Statement -->
+  <!-- Footer -->
   <footer class="border-t border-slate-200 bg-white">
     <div class="mx-auto flex max-w-5xl flex-col gap-3 px-4 py-8 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6">
       <p data-i18n="footer.copyright">
         &copy; 2026 Nurislam Syrgabayev. Built with semantic HTML, Tailwind CSS &amp; Vanilla JS.
       </p>
-      <p class="max-w-md sm:text-right" data-i18n="footer.privacy">
-        Privacy Notice: Only verified public academic and professional information is published. No sensitive personal identifiers, phone numbers, or grades are stored or collected.
-      </p>
+      <a href="#privacy" class="hover:text-slate-800 underline-offset-2 hover:underline" data-i18n="privacy.heading">Privacy</a>
     </div>
   </footer>
 

@@ -5,13 +5,19 @@ const TRANSLATIONS = {
       description:
         "Personal academic and software engineering portfolio of Nurislam Syrgabayev — Computer Science student at KBTU, Codeforces Master (2179), and ICPC Finalist."
     },
-    a11y: { skip: "Skip to main content" },
+    a11y: {
+      skip: "Skip to main content",
+      primaryNav: "Main navigation",
+      mobileNav: "Mobile navigation",
+      langGroup: "Choose language",
+      menu: "Open or close the navigation menu"
+    },
     nav: {
-      about: "About",
       education: "Education",
-      achievements: "Achievements",
-      courses: "Courses",
+      subjects: "Subjects",
+      activities: "Achievements",
       projects: "Projects",
+      plans: "Plans",
       contact: "Contact"
     },
     hero: {
@@ -22,15 +28,18 @@ const TRANSLATIONS = {
       cfBtn: "Codeforces (Master · 2179)",
       contactBtn: "Get in Touch"
     },
-    about: {
-      heading: "About, Interests & Future Plans",
-      futureTitle: "Career & Academic Roadmap",
-      futureDesc:
-        "Currently completing my Bachelor's degree in Computer Science / Information Technology at KBTU. My immediate focus is securing software engineering internships at world-class technology companies to apply algorithmic rigor at production scale, followed by pursuing a Master's degree in Europe.",
+    activities: {
+      heading: "Achievements & Activities",
       hobbiesTitle: "Mentorship & Extracurriculars",
       hobby1: "Mentorship: Helping younger students build problem-solving habits and prepare for programming olympiads.",
       hobby2: "Football: Regular team play and campus matches for endurance and teamwork.",
       hobby3: "Table Tennis: Fast-paced reaction training and friendly campus tournaments."
+    },
+    plans: {
+      heading: "Future Plans",
+      title: "Career & Academic Roadmap",
+      desc:
+        "Currently completing my Bachelor's degree in Computer Science / Information Technology at KBTU. My immediate focus is securing software engineering internships at world-class technology companies to apply algorithmic rigor at production scale, followed by pursuing a Master's degree in Europe."
     },
     edu: {
       heading: "Education",
@@ -76,6 +85,7 @@ const TRANSLATIONS = {
     },
     projects: {
       heading: "Projects & Engineering Work",
+      skillsLabel: "Languages & tools I use",
       p1Desc:
         "Zero-dependency retail & loyalty CRM prototype built with the Python standard library and SQLite. Implemented role-based authentication, brute-force lockout, session expiry, and atomic ACID purchase transactions.",
       p2Desc:
@@ -99,10 +109,13 @@ const TRANSLATIONS = {
       errEmpty: "Please fill in your name, subject, and message before composing.",
       successMsg: "Opening your email client with a pre-filled message..."
     },
+    privacy: {
+      heading: "Privacy",
+      text:
+        "This site publishes only public academic and professional information that I chose to share. It does not show phone numbers, grades, addresses or documents. The contact form does not send or store anything on a server: it only opens your own email app with a pre-filled draft. The only thing saved in your browser is your language choice (localStorage)."
+    },
     footer: {
-      copyright: "© 2026 Nurislam Syrgabayev. Built with semantic HTML, Tailwind CSS & Vanilla JS.",
-      privacy:
-        "Privacy Notice: Only verified public academic and professional information is published. No sensitive personal identifiers, phone numbers, or grades are stored or collected."
+      copyright: "© 2026 Nurislam Syrgabayev. Built with semantic HTML, Tailwind CSS & Vanilla JS."
     }
   },
 
@@ -112,13 +125,19 @@ const TRANSLATIONS = {
       description:
         "Нұрислам Сырғабаевтың жеке академиялық және бағдарламалық инженерия портфолиосы — ҚБТУ Computer Science студенті, Codeforces Master (2179), ICPC финалисі."
     },
-    a11y: { skip: "Негізгі мазмұнға өту" },
+    a11y: {
+      skip: "Негізгі мазмұнға өту",
+      primaryNav: "Негізгі навигация",
+      mobileNav: "Мобильді навигация",
+      langGroup: "Тілді таңдау",
+      menu: "Навигация мәзірін ашу немесе жабу"
+    },
     nav: {
-      about: "Өзім туралы",
       education: "Білім",
-      achievements: "Жетістіктер",
-      courses: "Пәндер",
+      subjects: "Пәндер",
+      activities: "Жетістіктер",
       projects: "Жобалар",
+      plans: "Жоспарлар",
       contact: "Байланыс"
     },
     hero: {
@@ -129,15 +148,18 @@ const TRANSLATIONS = {
       cfBtn: "Codeforces (Master · 2179)",
       contactBtn: "Байланысу"
     },
-    about: {
-      heading: "Өзім туралы, қызығушылықтар және болашақ жоспарлар",
-      futureTitle: "Мансап және академиялық жоспар",
-      futureDesc:
-        "Қазіргі уақытта ҚБТУ-да Computer Science / IT бакалавриатын аяқтап жатырмын. Алдағы мақсатым — әлемдік деңгейдегі технологиялық компанияларда бағдарламалық инженерия (SWE) тағылымдамасынан өту және Еуропада магистратурада білімімді жалғастыру.",
+    activities: {
+      heading: "Жетістіктер мен белсенділік",
       hobbiesTitle: "Менторлық және бос уақыт",
       hobby1: "Менторлық: Жас оқушылар мен студенттерге алгоритмдік ойлауды дамытуға және олимпиадаларға дайындалуға көмектесу.",
       hobby2: "Футбол: Командалық ойын және университеттік матчтар.",
       hobby3: "Үстел теннисі: Жылдам реакцияны дамыту және кампустағы жолдастық турнирлер."
+    },
+    plans: {
+      heading: "Болашақ жоспарлар",
+      title: "Мансап және академиялық жоспар",
+      desc:
+        "Қазіргі уақытта ҚБТУ-да Computer Science / IT бакалавриатын аяқтап жатырмын. Алдағы мақсатым — әлемдік деңгейдегі технологиялық компанияларда бағдарламалық инженерия (SWE) тағылымдамасынан өту және Еуропада магистратурада білімімді жалғастыру."
     },
     edu: {
       heading: "Білім",
@@ -183,6 +205,7 @@ const TRANSLATIONS = {
     },
     projects: {
       heading: "Жобалар және инженерлік жұмыстар",
+      skillsLabel: "Қолданатын тілдер мен құралдар",
       p1Desc:
         "Python стандартты кітапханасы мен SQLite негізінде сыртқы тәуелділіксіз жасалған шағын бизнеске арналған CRM прототипі. Рөлдік аутентификация, қауіпсіздік құлыптауы және атомарлық ACID сатып алу транзакциялары іске асырылды.",
       p2Desc:
@@ -206,10 +229,13 @@ const TRANSLATIONS = {
       errEmpty: "Хатты құрастырмас бұрын атыңызды, тақырыпты және хабарламаны толтырыңыз.",
       successMsg: "Дайын мәтінмен пошта клиенті ашылуда..."
     },
+    privacy: {
+      heading: "Құпиялылық",
+      text:
+        "Бұл сайтта тек мен бөлісуді өзім таңдаған ашық академиялық және кәсіби ақпарат жарияланады. Телефон нөмірлері, бағалар, мекенжайлар немесе құжаттар көрсетілмейді. Байланыс формасы серверге ешқандай дерек жібермейді және сақтамайды: ол тек сіздің пошта қолданбаңызды дайын хатпен ашады. Браузерде тек таңдалған тіл (localStorage) сақталады."
+    },
     footer: {
-      copyright: "© 2026 Нұрислам Сырғабаев. Семантикалық HTML, Tailwind CSS және Vanilla JS көмегімен жасалған.",
-      privacy:
-        "Құпиялылық туралы хабарлама: Сайтта тек тексерілген ашық академиялық және кәсіби ақпарат жарияланған. Жеке сәйкестендіргіштер, телефон нөмірлері немесе бағалар сақталмайды."
+      copyright: "© 2026 Нұрислам Сырғабаев. Семантикалық HTML, Tailwind CSS және Vanilla JS көмегімен жасалған."
     }
   },
 
@@ -219,13 +245,19 @@ const TRANSLATIONS = {
       description:
         "Личное академическое и инженерное портфолио Нурислама Сыргабаева — студент Computer Science в КБТУ, Codeforces Master (2179) и финалист ICPC."
     },
-    a11y: { skip: "Перейти к основному содержанию" },
+    a11y: {
+      skip: "Перейти к основному содержанию",
+      primaryNav: "Основная навигация",
+      mobileNav: "Мобильная навигация",
+      langGroup: "Выбор языка",
+      menu: "Открыть или закрыть меню навигации"
+    },
     nav: {
-      about: "Обо мне",
       education: "Образование",
-      achievements: "Достижения",
-      courses: "Дисциплины",
+      subjects: "Дисциплины",
+      activities: "Достижения",
       projects: "Проекты",
+      plans: "Планы",
       contact: "Контакт"
     },
     hero: {
@@ -236,15 +268,18 @@ const TRANSLATIONS = {
       cfBtn: "Codeforces (Master · 2179)",
       contactBtn: "Связаться"
     },
-    about: {
-      heading: "Обо мне, интересы и планы",
-      futureTitle: "Карьерный и академический вектор",
-      futureDesc:
-        "Завершаю бакалавриат по направлению Computer Science / IT в КБТУ. Ближайшая цель — прохождение стажировок по программной инженерии (SWE) в ведущих мировых технологических компаниях, а затем поступление в магистратуру в Европе.",
+    activities: {
+      heading: "Достижения и внеучебная деятельность",
       hobbiesTitle: "Менторство и внеучебная активность",
       hobby1: "Менторство: Помощь школьникам и студентам в освоении алгоритмов и подготовке к олимпиадам по программированию.",
       hobby2: "Футбол: Командные игры и университетские матчи.",
       hobby3: "Настольный теннис: Тренировка реакции и участие в кампусных турнирах."
+    },
+    plans: {
+      heading: "Планы на будущее",
+      title: "Карьерный и академический вектор",
+      desc:
+        "Завершаю бакалавриат по направлению Computer Science / IT в КБТУ. Ближайшая цель — прохождение стажировок по программной инженерии (SWE) в ведущих мировых технологических компаниях, а затем поступление в магистратуру в Европе."
     },
     edu: {
       heading: "Образование",
@@ -275,7 +310,7 @@ const TRANSLATIONS = {
     },
     courses: {
       heading: "Пройденные дисциплины и учебное портфолио",
-      c1Title: "AI-Powered Software Engineering",
+      c1Title: "Программная инженерия с применением ИИ (AI-Powered SWE)",
       c1Desc: "Инженерия требований, UML-моделирование, трассируемость, автоматизированное тестирование и контролируемая разработка с ИИ.",
       c2Title: "Введение в машинное обучение (Intro to ML)",
       c2Desc: "Обучение с учителем и без учителя, конструирование признаков, оценка моделей и пайплайны прогнозирования.",
@@ -290,6 +325,7 @@ const TRANSLATIONS = {
     },
     projects: {
       heading: "Проекты и инженерные разработки",
+      skillsLabel: "Языки и инструменты, которые я использую",
       p1Desc:
         "Прототип CRM-системы для малого бизнеса без внешних зависимостей (стандартная библиотека Python и SQLite). Реализовал ролевую аутентификацию, блокировку при подборе пароля, истечение сессий и атомарные ACID-транзакции покупок.",
       p2Desc:
@@ -313,10 +349,13 @@ const TRANSLATIONS = {
       errEmpty: "Пожалуйста, заполните имя, тему и текст сообщения перед отправкой.",
       successMsg: "Открывается почтовый клиент с заполненным письмом..."
     },
+    privacy: {
+      heading: "Конфиденциальность",
+      text:
+        "На сайте опубликована только публичная академическая и профессиональная информация, которой я сам решил поделиться. Здесь нет номеров телефонов, оценок, адресов или документов. Форма связи ничего не отправляет и не хранит на сервере: она лишь открывает ваше почтовое приложение с готовым черновиком. В браузере сохраняется только выбранный язык (localStorage)."
+    },
     footer: {
-      copyright: "© 2026 Нурислам Сыргабаев. Разработано на семантическом HTML, Tailwind CSS и Vanilla JS.",
-      privacy:
-        "Уведомление о конфиденциальности: На сайте опубликована только проверенная публичная академическая и профессиональная информация. Личные идентификаторы, номера телефонов и оценки не хранятся и не собираются."
+      copyright: "© 2026 Нурислам Сыргабаев. Разработано на семантическом HTML, Tailwind CSS и Vanilla JS."
     }
   },
 
@@ -326,13 +365,19 @@ const TRANSLATIONS = {
       description:
         "Nurislam Syrgabayev'in kişisel akademik ve yazılım mühendisliği portfolyosu — KBTÜ Bilgisayar Bilimleri öğrencisi, Codeforces Master (2179) ve ICPC Finalisti."
     },
-    a11y: { skip: "Ana içeriğe geç" },
+    a11y: {
+      skip: "Ana içeriğe geç",
+      primaryNav: "Ana gezinme",
+      mobileNav: "Mobil gezinme",
+      langGroup: "Dil seçimi",
+      menu: "Gezinme menüsünü aç veya kapat"
+    },
     nav: {
-      about: "Hakkımda",
       education: "Eğitim",
-      achievements: "Başarılar",
-      courses: "Dersler",
+      subjects: "Dersler",
+      activities: "Başarılar",
       projects: "Projeler",
+      plans: "Planlar",
       contact: "İletişim"
     },
     hero: {
@@ -343,15 +388,18 @@ const TRANSLATIONS = {
       cfBtn: "Codeforces (Master · 2179)",
       contactBtn: "İletişime Geç"
     },
-    about: {
-      heading: "Hakkımda, İlgi Alanları ve Gelecek Planları",
-      futureTitle: "Kariyer ve Akademik Yol Haritası",
-      futureDesc:
-        "KBTÜ'de Bilgisayar Bilimleri / Bilişim Teknolojileri lisans eğitimime devam ediyorum. Yakın dönem hedefim dünya çapındaki teknoloji şirketlerinde yazılım mühendisliği (SWE) stajları yapmak ve ardından Avrupa'da yüksek lisans eğitimine başlamaktır.",
+    activities: {
+      heading: "Başarılar ve Etkinlikler",
       hobbiesTitle: "Mentorluk ve Ders Dışı Aktiviteler",
       hobby1: "Mentorluk: Genç öğrencilere problem çözme alışkanlığı kazandırmak ve programlama olimpiyatlarına hazırlanmalarına destek olmak.",
       hobby2: "Futbol: Takım çalışması ve dayanıklılık için düzenli kampüs maçları.",
       hobby3: "Masa Tenisi: Hızlı refleks gelişimi ve kampüs içi turnuvalar."
+    },
+    plans: {
+      heading: "Gelecek Planları",
+      title: "Kariyer ve Akademik Yol Haritası",
+      desc:
+        "KBTÜ'de Bilgisayar Bilimleri / Bilişim Teknolojileri lisans eğitimime devam ediyorum. Yakın dönem hedefim dünya çapındaki teknoloji şirketlerinde yazılım mühendisliği (SWE) stajları yapmak ve ardından Avrupa'da yüksek lisans eğitimine başlamaktır."
     },
     edu: {
       heading: "Eğitim",
@@ -397,6 +445,7 @@ const TRANSLATIONS = {
     },
     projects: {
       heading: "Projeler ve Mühendislik Çalışmaları",
+      skillsLabel: "Kullandığım diller ve araçlar",
       p1Desc:
         "Python standart kütüphanesi ve SQLite ile harici bağımlılık olmadan geliştirilen perakende ve sadakat CRM prototipi. Rol tabanlı kimlik doğrulama, kaba kuvvet kilitleme, oturum zaman aşımı ve atomik ACID satın alma işlemleri geliştirildi.",
       p2Desc:
@@ -420,10 +469,13 @@ const TRANSLATIONS = {
       errEmpty: "Lütfen e-posta oluşturmadan önce adınızı, konuyu ve mesajınızı doldurun.",
       successMsg: "Hazırlanan mesajla e-posta uygulamanız açılıyor..."
     },
+    privacy: {
+      heading: "Gizlilik",
+      text:
+        "Bu sitede yalnızca paylaşmayı kendim seçtiğim herkese açık akademik ve profesyonel bilgiler yer alır. Telefon numarası, not, adres veya belge yayınlanmaz. İletişim formu bir sunucuya veri göndermez ve saklamaz; yalnızca e-posta uygulamanızı hazır bir taslakla açar. Tarayıcıda yalnızca dil tercihiniz (localStorage) saklanır."
+    },
     footer: {
-      copyright: "© 2026 Nurislam Syrgabayev. Semantik HTML, Tailwind CSS ve Vanilla JS ile geliştirilmiştir.",
-      privacy:
-        "Gizlilik Bildirimi: Yalnızca doğrulanmış herkese açık akademik ve profesyonel bilgiler yayınlanmaktadır. Hassas kimlik bilgileri, telefon numaraları veya notlar saklanmaz."
+      copyright: "© 2026 Nurislam Syrgabayev. Semantik HTML, Tailwind CSS ve Vanilla JS ile geliştirilmiştir."
     }
   }
 };
@@ -457,6 +509,14 @@ function setLanguage(lang) {
     const translated = getNestedValue(dict, key);
     if (translated) {
       el.setAttribute("placeholder", translated);
+    }
+  });
+
+  document.querySelectorAll("[data-i18n-aria-label]").forEach((el) => {
+    const key = el.getAttribute("data-i18n-aria-label");
+    const translated = getNestedValue(dict, key);
+    if (translated) {
+      el.setAttribute("aria-label", translated);
     }
   });
 
