@@ -52,6 +52,8 @@ node tests/site-check.mjs                            # local copy of src/
 node tests/site-check.mjs https://nurislam.free.nf/  # deployed site
 ```
 
+**Rebuild the submission files** from the Markdown/CSV sources: `python3 tools/build_submission.py && python3 tools/build_presentation.py` (needs pandoc, python-pptx and Playwright).
+
 **Deploy:** log in to InfinityFree, open the File Manager of the account for `nurislam.free.nf`, and upload the contents of `src/` (`index.html`, `favicon.svg`, `css/`, `js/`) into `htdocs/`. Then re-run the checks against the HTTPS URL.
 
 ## Repository map
@@ -68,6 +70,7 @@ src/                 the website, uploaded unchanged to InfinityFree htdocs/
   js/i18n.js         all text in en / kk / ru / tr + language switching
   js/main.js         language buttons, mobile menu, copy email, mailto composer
 tests/site-check.mjs automated browser checks (Playwright)
+tools/               build_submission.py (report + AI evidence PDFs), build_presentation.py (pptx)
 docs/
   01_requirements.md   T1 audience, goals, scope, risks, backlog
   02_content_privacy.md T2 content inventory, classification, risks

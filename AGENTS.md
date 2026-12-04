@@ -23,6 +23,7 @@ No install step is needed to view or deploy the site.
 | Run automated checks on the live site | `node tests/site-check.mjs https://nurislam.free.nf/` |
 | Save screenshots while testing | `SHOTS=docs/evidence node tests/site-check.mjs` |
 | Deploy | upload the contents of `src/` to InfinityFree `htdocs/` (File Manager or FTP) |
+| Rebuild submission PDFs and slides | `python3 tools/build_submission.py && python3 tools/build_presentation.py` |
 | Release | `git tag v1.0 && git push origin v1.0` |
 
 ## Conventions
