@@ -27,7 +27,8 @@ The first time a browser visits, InfinityFree may add `?i=1` to the address (its
 ## Launch date
 
 - **First launch:** 29 November 2026 (iteration 2 version; URL recorded in commit `8fade2c`). The first attempt to create the account with a `.freedev.app` subdomain failed with "A DNS error occurred while trying to create your account" (see `ai/exchange-08.md`); another free subdomain, `nurislam.free.nf`, worked.
-- **Release v1.0 deployed:** 4 December 2026 (iteration 3 version with grader markers, eight sections, fixes and corrected content).
+- **Iteration 3 version deployed:** 4 December 2026, afternoon (grader markers, eight sections, fixes and corrected content).
+- **Release v1.0 deployed:** 4 December 2026, about 19:10 (UTC+5): the same version with the final visual redesign; the CSS/JS links use `?v=1.1` so returning visitors load the new files.
 
 ## Screenshots
 
@@ -35,18 +36,19 @@ All screenshots are of the hosted site; browser bookmarks and the desktop taskba
 
 | File | What it shows |
 | --- | --- |
-| [`evidence/hosted_desktop_en.png`](evidence/hosted_desktop_en.png) | laptop, English, `https://nurislam.free.nf` in the address bar, new navigation and tagline |
-| [`evidence/hosted_desktop_ru.png`](evidence/hosted_desktop_ru.png) | laptop, incognito window, Russian: all navigation labels and the tagline translated |
-| [`evidence/hosted_mobile_en.png`](evidence/hosted_mobile_en.png) | Android phone, English: language buttons and menu button visible, no horizontal scroll |
-| [`evidence/hosted_desktop_ru_before_fix.png`](evidence/hosted_desktop_ru_before_fix.png) | the peer test finding: Russian page with English navigation labels caused by a cached old `i18n.js` |
+| [`evidence/hosted_desktop_en.png`](evidence/hosted_desktop_en.png) | laptop, incognito, English, `https://nurislam.free.nf` in the address bar, final design |
+| [`evidence/hosted_desktop_ru.png`](evidence/hosted_desktop_ru.png) | laptop, incognito, Russian: navigation, tagline and the "Коротко" panel translated |
+| [`evidence/hosted_mobile_en.png`](evidence/hosted_mobile_en.png) | Android phone, English: header with language buttons and menu button |
+| [`evidence/hosted_mobile_en_scrolled.png`](evidence/hosted_mobile_en_scrolled.png) | Android phone, scrolled: buttons and at-a-glance panel stacked, no horizontal scroll |
+| [`evidence/hosted_desktop_ru_before_fix.png`](evidence/hosted_desktop_ru_before_fix.png) | the peer test finding (earlier design): Russian page with English navigation labels caused by a cached old `i18n.js` |
 
 ## Checks on hosted site
 
 | Check | Result | Test |
 | --- | --- | --- |
-| Site opens over HTTPS with the new version | pass | T-35 |
-| Russian: all labels, headings and tagline translated (incognito and other devices) | pass | T-33 |
-| Phone: layout, language buttons, menu button, no sideways scrolling | pass | T-34 |
+| Site opens over HTTPS with the new version | pass | T-35, T-39 (final design) |
+| Russian: all labels, headings and tagline translated (incognito and other devices) | pass | T-33, T-41 (final design) |
+| Phone: layout, language buttons, menu button, no sideways scrolling | pass | T-34, T-40 (final design) |
 | Peer test on a laptop that had visited the first version | fail → cause: cached old script → fixed with `?v=1.0` | T-32, D-9 |
 | Automated suite `tests/site-check.mjs` against the hosted URL | **not run by the cloud test environment** (its network blocks `nurislam.free.nf`); the same 33 checks pass on the identical files locally (`evidence/site-check-local-2026-12-04.txt`). Command for the hosted run: `node tests/site-check.mjs https://nurislam.free.nf/` | — |
 
@@ -54,7 +56,7 @@ All screenshots are of the hosted site; browser bookmarks and the desktop taskba
 
 - **No uptime guarantee.** On 4 December 2026 the InfinityFree client area (`dash.infinityfree.com`) was unavailable for a while (Cloudflare error 504) while the site itself stayed online; uploads had to wait.
 - **Bot protection:** the first request from a new browser may be redirected through a JavaScript check (`?i=1`), which can confuse simple HTTP tools and crawlers.
-- **Caching:** browsers keep old JS/CSS; releases must change the `?v=` parameter in `index.html` (found by the peer test, D-9).
+- **Caching:** browsers keep old JS/CSS; each release changes the `?v=` parameter in `index.html` (`?v=1.0` → `?v=1.1` for the redesign; found by the peer test, D-9).
 - **Free subdomain** under `free.nf`; a custom domain would have to be bought separately (not allowed for this task).
 - **Static only:** no server-side code is used, so the contact form relies on `mailto:`.
 - **Third-party CDNs:** styling and fonts depend on `cdn.tailwindcss.com` and Google Fonts being reachable.

@@ -1,18 +1,18 @@
 # Testing, security and quality
 
-All executed tests are listed in [`tests.csv`](tests.csv) (38 tests: 31 PASS, 7 FAIL, each followed by a fix and a passing re-test). Only tests that were really run are reported. An earlier AI-generated test table (in the old `04_testing_qa.md`, see `ai/exchange-07.md`) marked tests as passed before they had been executed; it was removed.
+All executed tests are listed in [`tests.csv`](tests.csv) (41 tests: 34 PASS, 7 FAIL, each followed by a fix and a passing re-test). Only tests that were really run are reported. An earlier AI-generated test table (in the old `04_testing_qa.md`, see `ai/exchange-07.md`) marked tests as passed before they had been executed; it was removed.
 
 ## Traceability: acceptance criteria → tests
 
 | AC | Requirement / story | Tests | Final result |
 | --- | --- | --- | --- |
-| AC-01 switch KK / RU / EN | FR-02 / US-01 | T-01, T-02 (FAIL), T-03, T-04, T-32 (FAIL, peer), T-33 (hosted) | PASS |
+| AC-01 switch KK / RU / EN | FR-02 / US-01 | T-01, T-02 (FAIL), T-03, T-04, T-32 (FAIL, peer), T-33, T-41 (hosted) | PASS |
 | AC-02 language persists | FR-02 / US-01 | T-05 | PASS |
 | AC-03 education content | FR-03 / US-02 | T-06 | PASS |
 | AC-04 six subjects, no grades | FR-04 / US-02 | T-07 | PASS |
 | AC-05 achievements and activities | FR-05 / US-03 | T-08 | PASS |
 | AC-06 safe project links | FR-06 / US-04 | T-09 | PASS |
-| AC-07 375 px, no horizontal scroll | NFR-01 / US-05 | T-10, T-11 (FAIL), T-12, T-34 (hosted phone) | PASS |
+| AC-07 375 px, no horizontal scroll | NFR-01 / US-05 | T-10, T-11 (FAIL), T-12, T-34, T-40 (hosted phone) | PASS |
 | AC-08 mobile menu, Escape | NFR-01 / US-05 | T-13 | PASS |
 | AC-09 empty form → localized error | FR-08 / US-06 | T-14 | PASS |
 | AC-10 valid form → encoded mailto | FR-08 / US-06 | T-15 (FAIL), T-16 | PASS |
@@ -76,7 +76,7 @@ Screenshots from the local run: `evidence/local_desktop_en.png`, `local_desktop_
 
 **Result and investigation:** T-32 FAIL. A screenshot from the same laptop confirmed it (`evidence/hosted_desktop_ru_before_fix.png`): the navigation labels *Subjects, Achievements, Plans* and the old tagline ("финалист ICPC") come from the **old `js/i18n.js`** of the first upload, running together with the **new `index.html`**. The files on the server were correct: in an incognito window and on other devices the Russian version was complete (T-33, `evidence/hosted_desktop_ru.png`). The laptop's browser had **cached the old script**. Any returning visitor could have hit the same problem, so the script and stylesheet links now carry a version parameter (`js/i18n.js?v=1.0`); the parameter changes with each release, which forces browsers to load the new files (D-9).
 
-**Other hosted checks by me on 4 December 2026:** desktop English (T-35, `evidence/hosted_desktop_en.png`), desktop Russian in incognito (T-33), Android phone (T-34, `evidence/hosted_mobile_en.png`).
+**Other hosted checks by me on 4 December 2026:** desktop English (T-35), desktop Russian in incognito (T-33), Android phone (T-34); after the redesign was uploaded the same checks were repeated on the final design (T-39 desktop English, T-40 phone, T-41 Russian). The screenshots in `evidence/hosted_*.png` are of the final design.
 
 ## Defects and corrections
 
